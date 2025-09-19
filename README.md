@@ -61,9 +61,63 @@
 
 ## Authentification et droits
 
-- Étudiant: 
-   - connexion/inscription obligatoire pour l'utilisation
-   -   
-- Admin: Tous les droits, s'occupe de la gestion des utilisateurs, peut décider des supprimer des objets mis en ligne par les étudiants, peut consulter les transactions
+- **Étudiant**  
 
-s
+  - **Authentification :**  
+    - Connexion / inscription obligatoire pour accéder à l’application  
+    - Peut mettre à jour ses informations personnelles (nom, email, mot de passe)  
+    - Peut supprimer son propre compte  
+
+  - **Objets :**  
+    - Peut publier un objet (livre, calculatrice, fourniture, etc.)  
+    - Peut ajouter une description, une catégorie, une localisation, une photo (si option activée)  
+    - Peut modifier uniquement ses propres objets  
+    - Peut supprimer uniquement ses propres objets  
+    - Peut marquer un objet comme indisponible  
+
+  - **Recherche & navigation :**  
+    - Peut rechercher et consulter la liste des objets disponibles  
+    - Peut utiliser les filtres (par type, catégorie, localisation, disponibilité)  
+    - Peut consulter la fiche détaillée d’un objet  
+
+  - **Transactions :**  
+    - Peut réserver un objet publié par un autre étudiant  
+    - Peut annuler ses propres réservations  
+    - Peut consulter l’historique de ses réservations / achats  
+    - Peut consulter l’historique de ses objets publiés  
+
+  - **Support & réclamations :**  
+    - Peut signaler un problème lié à un objet ou une transaction  
+    - Peut déposer une réclamation (objet non reçu, utilisateur inactif, litige, etc.)  
+
+- **Admin**  
+
+  - **Authentification :**  
+    - Tous les droits de l’étudiant  
+    - Ne peut pas être supprimé par un étudiant  
+
+  - **Gestion des utilisateurs :**  
+    - Consulter la liste complète des utilisateurs  
+    - Supprimer ou désactiver un compte  
+    - Réactiver un utilisateur bloqué  
+    - Modifier certains attributs de compte (rôle, statut actif)  
+
+  - **Gestion des objets :**  
+    - Tous les droits de l’étudiant  
+    - Supprimer n’importe quel objet mis en ligne (inapproprié, faux, non conforme)  
+    
+  - **Supervision des transactions :**  
+    - Consulter toutes les réservations et achats  
+    - Annuler une réservation  
+    - Forcer une confirmation ou un refus en cas de litige  
+    - Consulter l’historique global des transactions  
+
+  - **Support & assistance :**  
+    - Traiter les réclamations déposées par les étudiants  
+    - Contacter les utilisateurs pour résoudre un litige  
+    - Sanctionner un utilisateur (suspension, bannissement) 
+
+  - **Supervision globale :**  
+    - Consulter les statistiques (nombre d’objets publiés, transactions, utilisateurs actifs)  
+    - Garantir la sécurité et le bon fonctionnement de la plateforme  
+
