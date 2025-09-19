@@ -65,30 +65,30 @@
 
   - **Authentification :**  
     - Connexion / inscription obligatoire pour accéder à l’application  
-    - Peut mettre à jour ses informations personnelles (nom, email, mot de passe)  
-    - Peut supprimer son propre compte  
+    - Mettre à jour ses informations personnelles (nom, email, mot de passe)  
+    - Supprimer son propre compte  
 
   - **Objets :**  
-    - Peut publier un objet (livre, calculatrice, fourniture, etc.)  
-    - Peut ajouter une description, une catégorie, une localisation, une photo (si option activée)  
-    - Peut modifier uniquement ses propres objets  
-    - Peut supprimer uniquement ses propres objets  
-    - Peut marquer un objet comme indisponible  
+    - Publier un objet (livre, calculatrice, fourniture, etc.)  
+    - Ajouter une description, une catégorie, une localisation, une photo (si option activée)  
+    - Modifier uniquement ses propres objets  
+    - Supprimer uniquement ses propres objets  
+    - Marquer un objet comme indisponible  
 
   - **Recherche & navigation :**  
-    - Peut rechercher et consulter la liste des objets disponibles  
-    - Peut utiliser les filtres (par type, catégorie, localisation, disponibilité)  
-    - Peut consulter la fiche détaillée d’un objet  
+    - Rechercher et consulter la liste des objets disponibles  
+    - Utiliser les filtres (par type, catégorie, localisation, disponibilité)  
+    - Consulter la fiche détaillée d’un objet  
 
   - **Transactions :**  
-    - Peut réserver un objet publié par un autre étudiant  
-    - Peut annuler ses propres réservations  
-    - Peut consulter l’historique de ses réservations / achats  
-    - Peut consulter l’historique de ses objets publiés  
+    - Réserver un objet publié par un autre étudiant  
+    - Annuler ses propres réservations  
+    - Consulter l’historique de ses réservations / achats  
+    - Consulter l’historique de ses objets publiés  
 
   - **Support & réclamations :**  
-    - Peut signaler un problème lié à un objet ou une transaction  
-    - Peut déposer une réclamation (objet non reçu, utilisateur inactif, litige, etc.)  
+    - Signaler un problème lié à un objet ou une transaction  
+    - Déposer une réclamation (objet non reçu, utilisateur inactif, litige, etc.)  
 
 - **Admin**  
 
