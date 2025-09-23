@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+
+actor "Admin" as Adm
+
+rectangle "Application Oryon" {
+
+  ' --- Admin ---
+  (Gérer les utilisateurs) as UC16
+  (Supprimer/Désactiver un compte) as UC17
+  (Réactiver un utilisateur) as UC18
+  (Modifier attributs du compte) as UC19
+
+  (Supprimer un objet inapproprié) as UC20
+  (Consulter toutes les transactions) as UC21
+  (Annuler/Forcer une transaction) as UC22
+
+  (Traiter les réclamations) as UC23
+  (Contacter un utilisateur) as UC24
+  (Sanctionner un utilisateur) as UC25
+
+  (Consulter statistiques globales) as UC26
+}
+
+
+' Relations Admin
+Adm -- UC16
+Adm -- UC17
+Adm -- UC18
+Adm -- UC19
+Adm -- UC20
+Adm -- UC21
+Adm -- UC22
+Adm -- UC23
+Adm -- UC24
+Adm -- UC25
+Adm -- UC26
+@enduml

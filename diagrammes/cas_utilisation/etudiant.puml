@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+
+
+actor "Étudiant" as Etu
+
+rectangle "Application Oryon" {
+  
+  ' --- Étudiant ---
+  (S'inscrire / Se connecter) as UC1
+  (Mettre à jour ses infos personnelles) as UC2
+  (Supprimer son compte) as UC3
+
+  (Publier un objet) as UC4
+  (Modifier/Supprimer ses objets) as UC5
+  (Marquer un objet comme indisponible) as UC6
+
+  (Rechercher des objets) as UC7
+  (Filtrer par type, catégorie, localisation) as UC8
+  (Consulter la fiche d'un objet) as UC9
+
+  (Réserver un objet) as UC10
+  (Annuler une réservation) as UC11
+  (Acheter un objet) as UC12
+  (Consulter son historique) as UC13
+
+  (Signaler un problème) as UC14
+  (Déposer une réclamation) as UC15
+
+}
+
+' Relations Étudiant
+Etu -- UC1
+Etu -- UC2
+Etu -- UC3
+Etu -- UC4
+Etu -- UC5
+Etu -- UC6
+Etu -- UC7
+Etu -- UC8
+Etu -- UC9
+Etu -- UC10
+Etu -- UC11
+Etu -- UC12
+Etu -- UC13
+Etu -- UC14
+Etu -- UC15
+@enduml
