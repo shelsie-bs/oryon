@@ -121,3 +121,5 @@
     - Consulter les statistiques (nombre d’objets publiés, transactions, utilisateurs actifs)  
     - Garantir la sécurité et le bon fonctionnement de la plateforme  
 
+## Simulation des requêtes sur postman
+- Lien https://shelsiebenj-4110785.postman.co/workspace/Oryon_API~702796f3-80c2-4f7b-8a34-80221e8db3a3/collection/48024470-a96663fd-f985-4a4d-8cea-790bb7112161?action=share&source=copy-link&creator=48024470
