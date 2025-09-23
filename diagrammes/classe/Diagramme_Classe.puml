@@ -1,0 +1,70 @@
+@startuml
+
+class Utilisateur {
+  id: INT
+  --
+  nom: String
+  prenom: String
+  email: String
+  password: String
+  role: String
+  active: Boolean
+  --
+  {method}get()
+  {method}set()
+  {method}toString()
+}
+
+
+class Article {
+  id: INT
+  --
+  titre: String
+  description: String
+  catégorie: String
+  prix: Double
+  id_utilisateur: INT
+  --
+  {method}get()
+  {method}set()
+  {method}toString()
+  {method}calculerPrix()
+}
+
+
+class Vente {
+  id: INT
+  --
+  id_article: INT
+  id_utilisateur: INT
+  prixTotal: Double
+  Quantite: Int
+  date_vente: Date
+  --
+  {method}get()
+  {method}set()
+  {method}toString()
+  {method}calculerPrix()
+}
+
+class Réservation {
+  id: INT
+  --
+  id_Article: INT
+  id_utilisateur:INT
+  date_reservation: Date
+  date_limite: Date
+  --
+  {method}get()
+  {method}set()
+  {method}toString()
+
+}
+
+Article o-- Utilisateur
+Vente o-- Article
+Vente o-- Utilisateur
+Réservation o-- Article
+Réservation o-- Utilisateur
+
+@enduml
