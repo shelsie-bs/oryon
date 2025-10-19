@@ -49,7 +49,6 @@ class Vente {
 class Réservation {
   id: INT
   --
-  id_Article: INT
   id_utilisateur:INT
   date_reservation: Date
   date_limite: Date
@@ -68,12 +67,19 @@ class LigneVente {
     
 }
 
+class Reservation_Article{
+  id_Reservation: INT
+  id_Article: INT
+}
+
 Utilisateur "1" o-- "0..*"Article
 Vente "0..*" o-- "1" Utilisateur
 Réservation "1" o-- "0..*" Article
 Réservation "0..*" o-- "1" Utilisateur
 Article "1" --> "0..*" LigneVente
 Vente "1" --> "0..*" LigneVente
+Article "1" --> "0..*" Reservation_Article
+Réservation "1" --> "0..*" Reservation_Article
 @enduml
 
 
