@@ -121,3 +121,15 @@
     - Consulter les statistiques (nombre d’objets publiés, transactions, utilisateurs actifs)  
     - Garantir la sécurité et le bon fonctionnement de la plateforme  
 
+# Sprint 2 \- API "Oryon"
+
+## ✅ Critères d’acceptation des récits utilisateurs
+
+| # | Récits utilisateurs | Critères d’acceptation |
+|---|-------------|------------------------|
+| 1 | **Publier un objet (étudiant)** | - L’étudiant doit être connecté.<br>- Le titre, la description et la catégorie sont obligatoires.<br>- Une confirmation (code 200) est renvoyée avec l’objet créé.<br>- L’objet devient visible dans la liste publique. |
+| 2 | **Réserver un objet (étudiant)** | - L’étudiant doit être connecté et l’objet doit être disponible.<br>- Une transaction est créée avec un statut `EN_ATTENTE`.<br>- Une réponse 200 confirme la réservation.<br>- L’objet devient temporairement indisponible pour d’autres. |
+| 3 | **Acheter un objet (étudiant)** | - L’étudiant doit être connecté.<br>- L’objet doit être disponible à l’achat.<br>- L’achat crée une transaction avec le statut `CONFIRMEE`.<br>- L’objet passe en `disponible = FALSE`.<br>- Une réponse 200 confirme l’achat. |
+| 4 | **Rechercher un objet (étudiant)** | - L’utilisateur peut filtrer par type, catégorie ou localisation.<br>- La recherche retourne uniquement les objets disponibles.<br>- Si aucun résultat n’est trouvé, un message “Aucun objet disponible” s’affiche. |
+| 5 | **Gestion des objets (admin)** | - L’administrateur peut consulter la liste des objets.<br>- Il peut supprimer tout contenu jugé inapproprié.<br>- Une suppression valide renvoie un code 200 et un message de confirmation.<br>- L’objet disparaît immédiatement de la liste. |
+| 6 | **Superviser les utilisateurs (admin)** | - L’administrateur peut consulter la liste complète des utilisateurs.<br>- Il peut désactiver, supprimer ou réactiver un compte.<br>- Les actions sont enregistrées et visibles dans l’interface admin.<br>- Une action invalide (ex : suppression de soi-même) renvoie une erreur 404. |
