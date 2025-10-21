@@ -28,6 +28,7 @@ def buy_object():
         "status": "PAYEE"
     }
     r = requests.post(f"{BASE_URL}/vente", json=payload)
+    
     assert r.status_code in [200, 201]
     return r.json()
 
