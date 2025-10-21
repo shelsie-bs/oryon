@@ -24,15 +24,9 @@
   - gère les utilisateurs  
     
 ## Personnas
-- Étudiant: Stella
-    
-    (image_Miro)
 
-- Admin: Shyn
- 
-    (image_Miro)
+![Personna miro](images/miro/Oryon_Persona.jpg)
     
-
 ## Cas d'utilisation
 
 1. Publier un objet (étudiant)  
@@ -120,6 +114,16 @@
   - **Supervision globale :**  
     - Consulter les statistiques (nombre d’objets publiés, transactions, utilisateurs actifs)  
     - Garantir la sécurité et le bon fonctionnement de la plateforme  
+
+## Diagrammes
+### Diagramme de classe
+![Diagramme de classe](images/diagrammes/classe/Diagramme_Classe/Diagramme_Classe.png)
+
+### Diagramme de cas d'utilisation(étudiant)
+![Diagramme de cas d’utilisation](images/diagrammes/cas_utilisation/etudiant.png)
+
+### Diagramme de cas d'utilisation(admin)
+![Diagramme de cas d’utilisation](images/diagrammes/cas_utilisation/Admin.png)
 
 ## Simulation des requêtes sur postman
 - Lien https://shelsiebenj-4110785.postman.co/workspace/Oryon_API~702796f3-80c2-4f7b-8a34-80221e8db3a3/collection/48024470-a96663fd-f985-4a4d-8cea-790bb7112161?action=share&source=copy-link&creator=48024470
