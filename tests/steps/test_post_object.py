@@ -2,7 +2,6 @@ import requests
 from pytest_bdd import given, when, then, scenario
 import pytest
 
-# Remplace ici par ton URL Postman Mock Server
 BASE_URL = "https://caa3fd0c-6fb4-440a-a0c3-584a34f21fef.mock.pstmn.io"
 
 @scenario("../features/post_object.feature", "Création d’un nouvel objet via l’API Mock")
@@ -12,9 +11,8 @@ def test_create_object():
 
 @given("le mock server Oryon est en ligne")
 def mock_is_up():
-    # On teste une requête simple pour s'assurer que le mock répond
     r = requests.get(BASE_URL)
-    assert r.status_code in [200, 404]  # 404 possible si endpoint inexistant
+    assert r.status_code in [200, 404]  
 
 @pytest.fixture
 @when('je crée un nouvel objet avec le titre "Ordinateur portable Dell Inspiron 15"')
