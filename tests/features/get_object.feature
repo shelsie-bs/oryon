@@ -1,7 +1,7 @@
-Feature: Réservation d’un objet
+Feature: Recherche d’un objet
   En tant qu’étudiant,
-  Je veux pouvoir réserver un objet
-  Afin de l’utiliser à une date donnée.
+  Je veux filtrer les objets par titre ou catégorie 
+  afin de trouver rapidement ce que je cherche.
 
   Scenario: Filtrer les objets par titre
     Given le mock server Oryon est en ligne
