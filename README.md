@@ -130,6 +130,9 @@
 
 # Sprint 2 \- API "Oryon"
 
+### Diagramme entité-relation
+![Diagramme entité-relation](images/diagramme_entité-relation.png)
+
 ## ✅ Critères d’acceptation des récits utilisateurs
 
 | # | Récits utilisateurs | Critères d’acceptation |
