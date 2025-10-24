@@ -1,6 +1,7 @@
 import requests
 from pytest_bdd import scenarios, given, when, then, parsers
 
+#lien vers le mock
 BASE_URL = "https://caa3fd0c-6fb4-440a-a0c3-584a34f21fef.mock.pstmn.io"
 
 scenarios("../features/patch_user.feature")
