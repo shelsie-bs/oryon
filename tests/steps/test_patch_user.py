@@ -1,4 +1,3 @@
-import pytest
 import requests
 from pytest_bdd import scenarios, given, when, then, parsers
 
