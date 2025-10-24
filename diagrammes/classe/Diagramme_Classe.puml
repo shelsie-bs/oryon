@@ -35,6 +35,7 @@ class Article {
 class Vente {
   id: INT
   --
+  id_article: INT
   id_utilisateur: INT
   prixTotal: Double
   Quantite: Int
@@ -60,20 +61,10 @@ class Réservation {
 
 }
 
-class LigneVente {
-  id_Vente: INT
-  id_Article: INT
-  --
-  quantité: INT
-    
-}
+Article o-- Utilisateur
+Vente o-- Article
+Vente o-- Utilisateur
+Réservation o-- Article
+Réservation o-- Utilisateur
 
-Utilisateur "1" o-- "0..*"Article
-Vente "0..*" o-- "1" Utilisateur
-Réservation "1" o-- "0..*" Article
-Réservation "0..*" o-- "1" Utilisateur
-Article "1" --> "0..*" LigneVente
-Vente "1" --> "0..*" LigneVente
 @enduml
-
-
