@@ -131,7 +131,7 @@
 # Sprint 2 \- API "Oryon"
 
 ### Diagramme entité-relation
-![Diagramme entité-relation](images/diagramme_entité-relation.png)
+![Diagramme entité-relation](images/diagrammes/diagramme_entité-relation.png)
 
 ## ✅ Critères d’acceptation des récits utilisateurs
 
@@ -145,3 +145,14 @@
 | 6 | **Superviser les utilisateurs (admin)** | - L’administrateur peut consulter la liste complète des utilisateurs.<br>- Il peut désactiver, supprimer ou réactiver un compte.<br>- Les actions sont enregistrées et visibles dans l’interface admin.<br>- Une action invalide (ex : suppression de soi-même) renvoie une erreur 404. |
 
 
+# Sprint 3 \- API "Oryon"
+
+### 🧩 Diagramme de classes du modèle (base de données)
+Ce diagramme illustre les entités principales persistées dans la base de données Oryon.
+
+![Diagramme de classes du modèle](images/diagrammes/diagramme_classes_modele.png)
+
+> - Un **Utilisateur** vend plusieurs **Articles**.  
+> - Un **Article** peut être **réservé** ou **vendu**. 
+> - Une **Vente** lie un **acheteur**, un **vendeur** et un **Article**. s 
+> - Une **Réservation** précède généralement une **Vente**. 

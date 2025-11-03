@@ -1,0 +1,116 @@
+@startuml
+title Diagramme de classes général — Oryon
+
+' =============================
+' Couche Interface (API / Routes)
+' =============================
+package "Interface (API)" {
+  class ArticleController {
+    +get_articles()
+    +get_article(id)
+    +create_article()
+    +delete_article()
+  }
+
+  class UtilisateurController {
+    +get_utilisateurs()
+    +create_utilisateur()
+    +login()
+  }
+
+  class TransactionController {
+    +creer_vente()
+    +creer_reservation()
+    +get_historique()
+  }
+}
+
+' =============================
+' Couche Métier (Services)
+' =============================
+package "Métier (Services)" {
+  class ArticleService {
+    +lister_articles()
+    +ajouter_article()
+    +supprimer_article()
+  }
+
+  class UtilisateurService {
+    +creer_utilisateur()
+    +authentifier()
+  }
+
+  class TransactionService {
+    +effectuer_vente()
+    +reserver_article()
+  }
+}
+
+' =============================
+' Couche Données (Modèle / BD)
+' =============================
+package "Données (Modèle)" {
+  class Utilisateur {
+    +id: int
+    +nom: str
+    +email: str
+    +motDePasse: str
+    +role: str
+  }
+
+  class Article {
+    +id: int
+    +titre: str
+    +description: str
+    +prix: float
+    +categorie: str
+    +disponible: bool
+    +vendeur_id: int
+  }
+
+  class Reservation {
+    +id: int
+    +article_id: int
+    +acheteur_id: int
+    +dateReservation: datetime
+    +status: str
+  }
+
+  class Vente {
+    +id: int
+    +article_id: int
+    +acheteur_id: int
+    +vendeur_id: int
+    +prixTotal: float
+    +dateVente: datetime
+    +status: str
+  }
+
+  class DatabaseManager {
+    +connect()
+    +execute_query()
+    +close()
+  }
+}
+
+' =============================
+' Relations inter-couches
+' =============================
+
+' Interface vers Service
+ArticleController --> ArticleService
+UtilisateurController --> UtilisateurService
+TransactionController --> TransactionService
+
+' Service vers Modèle
+ArticleService --> Article
+UtilisateurService --> Utilisateur
+TransactionService --> Vente
+TransactionService --> Reservation
+
+' Service vers Base de données
+ArticleService --> DatabaseManager
+UtilisateurService --> DatabaseManager
+TransactionService --> DatabaseManager
+
+@enduml
