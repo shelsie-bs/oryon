@@ -1,0 +1,73 @@
+@startuml
+title Diagramme des composants - Oryon API
+
+package "Interface (API)" {
+  component "UserRouter"
+  component "ArticleRouter"
+  component "ReservationRouter"
+  component "VenteRouter"
+  component "Pydantic Schemas"  
+}
+
+package "Services" {
+  component "UserService"
+  component "ArticleService"
+  component "ReservationService"
+  component "VenteService"
+}
+
+package "Data" {
+  component "Models"  
+  component "Database Session" 
+  component "Seed / Fixtures"
+}
+
+package "Config" {
+  component "Settings"  
+  component "Database Connection"  
+}
+
+package "Tests" {
+  component "Unit Tests"  
+  component "API Tests"   
+}
+
+component "FastAPI (main.py)" as App
+
+' App -> Routers
+App --> UserRouter
+App --> ArticleRouter
+App --> ReservationRouter
+App --> VenteRouter
+
+' Routers -> Pydantic Schemas
+UserRouter --> "Pydantic Schemas"
+ArticleRouter --> "Pydantic Schemas"
+ReservationRouter --> "Pydantic Schemas"
+VenteRouter --> "Pydantic Schemas"
+
+' Routers -> Services
+UserRouter --> UserService
+ArticleRouter --> ArticleService
+ReservationRouter --> ReservationService
+VenteRouter --> VenteService
+
+' Services -> Data Models
+UserService --> "Models"
+ArticleService --> "Models"
+ReservationService --> "Models"
+VenteService --> "Models"
+
+' Data -> Database
+"Models" --> "Database Session"
+"Database Session" --> "Database Connection"
+"Database Connection" --> Settings
+
+' Tests -> composants
+"Unit Tests" --> Services
+"API Tests" --> App
+"Unit Tests" --> "Seed / Fixtures"
+"API Tests" --> "Seed / Fixtures"
+
+@enduml
+
