@@ -150,7 +150,7 @@
 ### 🧩 Diagramme de classes du modèle (base de données)
 Ce diagramme illustre les entités principales persistées dans la base de données Oryon.
 
-![Diagramme de classes du modèle](images/diagrammes/diagramme_classes_modele.png)
+![Diagramme de classes du modèle](images/diagrammes/diagramme_classe_modele.png)
 
 > - Un **Utilisateur** vend plusieurs **Articles**.  
 > - Un **Article** peut être **réservé** ou **vendu**. 
