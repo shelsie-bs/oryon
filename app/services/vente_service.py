@@ -1,12 +1,11 @@
 # app/services/vente_service.py
-from app.accèsAuxDonnes.dao.vente_dao import insert_sale, get_sale_by_id
 from app.services.models.model_vente import Vente
 
 from datetime import date
 from typing import List
 from app.services.models.model_vente import VenteBase, LigneVente
-from app.accèsAuxDonnes.dao.vente_dao import VenteDAO
-from app.accèsAuxDonnes.dao.article_dao import ArticleDAO
+from app.accèsAuxDonnes.dao import vente_dao as VenteDAO
+from app.accèsAuxDonnes.dao import article_dao as ArticleDAO
 
 class VenteService:
 

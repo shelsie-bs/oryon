@@ -27,6 +27,8 @@ class ReservationBase(BaseModel):
             and self.date_limite == other.date_limite
             and self.articles == other.articles
         )
+    class Config:
+        from_attributes = True
 
 
 class Reservation(ReservationBase):

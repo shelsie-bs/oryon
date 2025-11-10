@@ -1,7 +1,28 @@
+from typing import Optional
 from pydantic import BaseModel
 
-from app.services.models.model_article_base import ArticleBase
+class ArticleBase(BaseModel):
+    id: Optional[int] = None
+    titre: str
+    description: str
+    categorie: str
+    prix: float
+    vendeur_id: int
+    disponible: bool
 
+    def __eq__(self, other):
+        if not isinstance(other, ArticleBase):
+            return NotImplemented
+        return (
+            self.id == other.id
+            and self.titre == other.titre
+            and self.description == other.description
+            and self.categorie == other.categorie
+            and self.disponible == other.disponible
+            and abs(self.prix - other.prix) < 1e-6
+            and self.vendeur_id == other.vendeur_id
+        )
+    
 class Article(ArticleBase):
     id: int
 

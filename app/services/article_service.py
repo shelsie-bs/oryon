@@ -47,9 +47,6 @@ class ArticleService:
 
     
     def calculer_prix_total(self, article_id: int, quantite: int) -> float:
-        """
-        Calcule le prix total pour une quantité donnée.
-        """
         article = self.get_article(article_id)
         if not article:
             raise ValueError(f"Article {article_id} introuvable.")

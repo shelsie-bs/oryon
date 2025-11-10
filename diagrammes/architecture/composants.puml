@@ -2,7 +2,7 @@
 title Diagramme des composants - Oryon API
 
 package "Interface (API)" {
-  component "UserRouter"
+  component "UtilisateurRouter"
   component "ArticleRouter"
   component "ReservationRouter"
   component "VenteRouter"
@@ -10,7 +10,7 @@ package "Interface (API)" {
 }
 
 package "Services" {
-  component "UserService"
+  component "UtilisateurService"
   component "ArticleService"
   component "ReservationService"
   component "VenteService"
@@ -35,25 +35,25 @@ package "Tests" {
 component "FastAPI (main.py)" as App
 
 ' App -> Routers
-App --> UserRouter
+App --> UtilisateurRouter
 App --> ArticleRouter
 App --> ReservationRouter
 App --> VenteRouter
 
 ' Routers -> Pydantic Schemas
-UserRouter --> "Pydantic Schemas"
+UtilisateurRouter --> "Pydantic Schemas"
 ArticleRouter --> "Pydantic Schemas"
 ReservationRouter --> "Pydantic Schemas"
 VenteRouter --> "Pydantic Schemas"
 
 ' Routers -> Services
-UserRouter --> UserService
+UtilisateurRouter --> UtilisateurService
 ArticleRouter --> ArticleService
 ReservationRouter --> ReservationService
 VenteRouter --> VenteService
 
 ' Services -> Data Models
-UserService --> "Models"
+UtilisateurService --> "Models"
 ArticleService --> "Models"
 ReservationService --> "Models"
 VenteService --> "Models"

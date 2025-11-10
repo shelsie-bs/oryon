@@ -1,4 +1,4 @@
-from accèsAuxDonnes.database import create_connection
+from app.accèsAuxDonnes.database import create_connection
 
 def get_all_users():
     conn = create_connection()

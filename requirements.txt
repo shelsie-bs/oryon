@@ -3,3 +3,5 @@ uvicorn
 requests
 pytest
 pytest-bdd
+mysql-connector-python
+python-dotenv
