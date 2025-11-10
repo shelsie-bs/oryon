@@ -130,6 +130,9 @@
 
 # Sprint 2 \- API "Oryon"
 
+## Diagramme de modèle relationnel (entité-relation)
+- https://git.dti.crosemont.quebec/shyn/oryon/-/blob/BD/diagrammes/mod%C3%A8leRelationnel.puml?ref_type=heads
+
 ### Diagramme entité-relation
 ![Diagramme entité-relation](images/diagrammes/diagramme_entité-relation.png)
 
@@ -156,3 +159,4 @@ Ce diagramme illustre les entités principales persistées dans la base de donn�
 > - Un **Article** peut être **réservé** ou **vendu**. 
 > - Une **Vente** lie un **acheteur**, un **vendeur** et un **Article**. s 
 > - Une **Réservation** précède généralement une **Vente**. 
+

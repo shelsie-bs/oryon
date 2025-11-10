@@ -1,0 +1,58 @@
+@startuml
+!theme plain
+skinparam linetype ortho
+
+' Tables associatives (relations n..n)
+
+entity Utilisateur {
+  * id_utilisateur : INT <<PK>>
+  --
+  nom : VARCHAR
+}
+
+entity Reservation {
+  *id_reservation : INT <<PK>>
+  --
+  id_article: INT <<FK>>
+  id_utilisateur: INT <<FK>>
+}
+
+entity Article {
+  *id_article: INT <<PK>>
+  --
+  titre : VARCHAR
+  id_ Utilisateur : INT <FK>>
+}
+
+entity Vente {
+  * id_vente : INT <<PK>>
+  --
+  id_article : INT <<FK>>
+  id_utilisateur : INT <<FK>>
+}
+entity LigneVente {
+  * id_vente : INT <<PK,FK>>
+  * id_article : INT <<PK,FK>>
+}
+
+entity Reservation_Article {
+  * id_reservation : INT <<PK,FK>>
+  * id_article : INT <<PK,FK>>
+}
+
+' Relations
+Utilisateur ||--o{ Article
+
+Article ||--o{ LigneVente
+LigneVente }o--|| Vente
+
+Utilisateur ||==o{ Vente
+
+Utilisateur ||==o{ Reservation
+
+Reservation ||--o{ Reservation_Article
+Reservation_Article }o--|| Article
+
+
+
+@enduml
