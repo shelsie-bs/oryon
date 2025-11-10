@@ -13,7 +13,6 @@ class LigneVente(BaseModel):
 
 
 class VenteBase(BaseModel):
-    id_utilisateur: int
     id_acheteur: int
     date_vente: date
     lignes: List[LigneVente]
@@ -27,8 +26,7 @@ class VenteBase(BaseModel):
         if not isinstance(other, VenteBase):
             return NotImplemented
         return (
-            self.id_utilisateur == other.id_utilisateur
-            and self.id_acheteur == other.id_acheteur
+            self.id_acheteur == other.id_acheteur
             and self.date_vente == other.date_vente
             and self.lignes == other.lignes
             and self.status == other.status

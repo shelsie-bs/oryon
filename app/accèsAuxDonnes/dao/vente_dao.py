@@ -22,7 +22,7 @@ def insert_sale(vente_model):
 
     try:
         sql_vente = """
-            INSERT INTO vente (id_utilisateur, id_acheteur, prix_total, date_vente, status)
+            INSERT INTO vente (id_acheteur, prix_total, date_vente, status)
             VALUES (%s, %s, %s, %s, %s)
         """
 
@@ -31,7 +31,6 @@ def insert_sale(vente_model):
         cursor.execute(
             sql_vente,
             (
-                vente_model.id_utilisateur,
                 vente_model.id_acheteur,
                 prix_total,
                 vente_model.date_vente,

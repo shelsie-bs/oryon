@@ -5,6 +5,9 @@ CREATE DATABASE OryonBD
 
 USE OryonBD;
 
+-- ==========================================
+-- TABLE UTILISATEUR
+-- ==========================================
 DROP TABLE IF EXISTS Utilisateur;
 
 CREATE TABLE Utilisateur (
@@ -12,11 +15,14 @@ CREATE TABLE Utilisateur (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    role SET('acheteur', 'vendeur', 'admin') NOT NULL DEFAULT 'acheteur',
+    motDePasse VARCHAR(255) NOT NULL,
+    role ENUM('acheteur', 'vendeur', 'admin') NOT NULL DEFAULT 'acheteur',
     actif BOOLEAN DEFAULT TRUE
 );
 
+-- ==========================================
+-- TABLE ARTICLE
+-- ==========================================
 DROP TABLE IF EXISTS Article;
 
 CREATE TABLE Article (
@@ -24,30 +30,38 @@ CREATE TABLE Article (
     titre VARCHAR(150) NOT NULL,
     description TEXT,
     categorie VARCHAR(100),
-    prix DECIMAL(10,2) NOT NULL,
+    prix DECIMAL(10,2) NOT NULL CHECK (prix >= 0),
+    disponible BOOLEAN DEFAULT TRUE,
+    stock INT DEFAULT 0,
     id_utilisateur INT NULL,
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id)
         ON DELETE SET NULL
 );
 
+-- ==========================================
+-- TABLE VENTE
+-- ==========================================
 DROP TABLE IF EXISTS Vente;
 
 CREATE TABLE Vente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_utilisateur INT NULL,
-    prixTotal DECIMAL(10,2) NOT NULL,
-    quantite INT NOT NULL,
+    prixTotal DECIMAL(10,2) NOT NULL CHECK (prixTotal >= 0),
     date_vente DATE NOT NULL,
+    status ENUM('en_attente', 'payée', 'annulée') DEFAULT 'en_attente',
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id)
         ON DELETE SET NULL
 );
 
+-- ==========================================
+-- TABLE LIGNEVENTE (association entre Vente et Article)
+-- ==========================================
 DROP TABLE IF EXISTS LigneVente;
 
 CREATE TABLE LigneVente (
     id_Vente INT NOT NULL,
     id_Article INT NOT NULL,
-    quantite INT NOT NULL,
+    quantite INT NOT NULL CHECK (quantite > 0),
     PRIMARY KEY (id_Vente, id_Article),
     FOREIGN KEY (id_Vente) REFERENCES Vente(id)
         ON DELETE CASCADE,
@@ -55,6 +69,9 @@ CREATE TABLE LigneVente (
         ON DELETE CASCADE
 );
 
+-- ==========================================
+-- TABLE RESERVATION
+-- ==========================================
 DROP TABLE IF EXISTS Reservation;
 
 CREATE TABLE Reservation (
@@ -62,10 +79,14 @@ CREATE TABLE Reservation (
     id_utilisateur INT NULL,
     date_reservation DATE NOT NULL,
     date_limite DATE NOT NULL,
+    status ENUM('en_cours', 'expirée', 'annulée') DEFAULT 'en_cours',
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id)
         ON DELETE SET NULL
 );
 
+-- ==========================================
+-- TABLE RESERVATION_ARTICLE (association entre Réservation et Article)
+-- ==========================================
 DROP TABLE IF EXISTS Reservation_Article;
 
 CREATE TABLE Reservation_Article (
@@ -77,4 +98,3 @@ CREATE TABLE Reservation_Article (
     FOREIGN KEY (id_Article) REFERENCES Article(id)
         ON DELETE CASCADE
 );
-

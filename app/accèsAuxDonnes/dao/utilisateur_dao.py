@@ -21,10 +21,10 @@ def insert_user(user):
     conn = create_connection()
     cursor = conn.cursor()
     sql = """
-        INSERT INTO utilisateur (nom, email, motDePasse, role)
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO utilisateur (nom, email, prenom, password, role, active)
+        VALUES (%s, %s, %s, %s, %s)
     """
-    cursor.execute(sql, (user.nom, user.email, user.motDePasse, user.role))
+    cursor.execute(sql, (user.nom,user.prenom, user.email, user.password, user.role, user.active))
     conn.commit()
     conn.close()
     return {"message": "Utilisateur ajouté avec succès"}

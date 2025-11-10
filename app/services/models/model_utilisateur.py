@@ -4,9 +4,11 @@ from typing import Optional
 
 class UtilisateurBase(BaseModel):
     nom: str
+    prenom: str
     email: EmailStr
-    motDePasse: str
+    password: str
     role: str
+    active: bool
 
     def __eq__(self, other):
         if not isinstance(other, UtilisateurBase):
@@ -14,8 +16,9 @@ class UtilisateurBase(BaseModel):
         return (
             self.nom == other.nom
             and self.email == other.email
-            and self.motDePasse == other.motDePasse
+            and self.password == other.password
             and self.role == other.role
+            and self.active == other.active
         )
 
 
