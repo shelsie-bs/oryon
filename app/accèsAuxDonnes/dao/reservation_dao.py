@@ -16,6 +16,7 @@ def get_reservation_by_id(reservation_id):
     conn.close()
     return reservation
 
+''''
 def insert_reservation(reservation):
     conn = create_connection()
     cursor = conn.cursor()
@@ -33,6 +34,37 @@ def insert_reservation(reservation):
     conn.commit()
     conn.close()
     return {"message": "Réservation créée avec succès"}
+'''
+def insert_reservation(reservation):
+    conn = create_connection()
+    cursor = conn.cursor()
+    try:
+        sql_reservation = """
+            INSERT INTO reservation (id_utilisateur, date_reservation, date_limite)
+            VALUES (%s, %s, %s)
+        """
+        cursor.execute(
+            sql_reservation,
+            (reservation.id_utilisateur, reservation.date_reservation, reservation.date_limite),
+        )
+        reservation_id = cursor.lastrowid
+
+        sql_articles = """
+            INSERT INTO reservation_article (id_reservation, id_article)
+            VALUES (%s, %s)
+        """
+        articles_data = [(reservation_id, art.id_article) for art in reservation.articles]
+        cursor.executemany(sql_articles, articles_data)
+
+        conn.commit()
+        return {"message": "Réservation créée avec succès", "id": reservation_id}
+
+    except Exception as e:
+        conn.rollback()
+        raise e
+    finally:
+        conn.close()
+
 
 
 # === Supprimer une réservation ===
