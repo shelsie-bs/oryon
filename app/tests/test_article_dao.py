@@ -15,7 +15,7 @@ def test_insert_article():
         description="Stockage rapide USB 3.0",
         categorie="Informatique",
         prix=15.99,
-        vendeur_id=1,
+        vendeur_id=5,
         disponible=True
     )
 
@@ -35,7 +35,7 @@ def test_get_articles():
 
 # --- Test lecture par ID ---
 def test_get_article_by_id():
-    article = get_article_by_id(1)  # suppose que l'ID 1 existe
+    article = get_article_by_id(3)  # suppose que l'ID 1 existe
     print(article)
     assert article is not None
 

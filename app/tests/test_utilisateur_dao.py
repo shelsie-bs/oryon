@@ -4,7 +4,7 @@ class User:
     def __init__(self):
         self.nom = "Doe"
         self.prenom = "John"
-        self.email = "john.doe@test.com"
+        self.email = "johnadoe@test.com"
         self.motDePasse = "secret"
         self.role = "acheteur"
         self.actif = True
@@ -27,5 +27,5 @@ def test_get_user_by_id():
 def test_delete_user():
     users = get_all_users()
     if users:
-        result = delete_user(users[0]["id"])
+        result = delete_user(users[-1]["id"])
         assert "supprimé" in result["message"].lower()

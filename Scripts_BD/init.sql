@@ -14,7 +14,7 @@ CREATE TABLE Utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
+    email VARCHAR(150) NOT NULL,
     motDePasse VARCHAR(255) NOT NULL,
     role ENUM('acheteur', 'vendeur', 'admin') NOT NULL DEFAULT 'acheteur',
     actif BOOLEAN DEFAULT TRUE
