@@ -1,4 +1,4 @@
-USE OryonBD;
+USE oryon_db;
 
 -- ==========================================
 -- INSERT UTILISATEURS
@@ -15,10 +15,10 @@ INSERT INTO Utilisateur (nom, prenom, email, motDePasse, role, actif) VALUES
 -- ==========================================
 INSERT INTO Article (titre, description, categorie, prix, disponible, stock, id_utilisateur) VALUES
 ('Café Arabica', 'Café 100% arabica de Colombie', 'Boisson', 12.50, TRUE, 20, 2),
-('Thé Vert Bio', 'Thé vert naturel sans additifs', 'Boisson', 9.90, TRUE, 35, 2),
+('Thé Vert Bio', 'Thé vert naturel sans additifs', 'Boisson', 9.90, TRUE, 35, 1),
 ('Tasse artisanale', 'Tasse faite main en céramique', 'Accessoire', 15.00, TRUE, 10, 3),
 ('Chocolat Noir 85%', 'Tablette artisanale équitable', 'Alimentation', 7.80, TRUE, 25, 3),
-('Mug en bambou', 'Écologique et réutilisable', 'Accessoire', 11.50, TRUE, 15, 2);
+('Mug en bambou', 'Écologique et réutilisable', 'Accessoire', 11.50, TRUE, 15, 1);
 
 -- ==========================================
 -- INSERT VENTES

@@ -1,7 +1,7 @@
 
 from typing import List
 from models import model_utilisateur
-from app.accèsAuxDonnes.dao import utilisateur_dao
+from app.accesAuxDonnes.dao import utilisateur_dao
 
 
 class UtilisateurService:

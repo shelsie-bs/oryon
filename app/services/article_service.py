@@ -1,5 +1,5 @@
 from typing import List, Optional
-from app.accèsAuxDonnes.dao.article_dao import (
+from app.accesAuxDonnes.dao.article_dao import (
     get_all_articles,
     get_article_by_id,
     insert_article,

@@ -4,8 +4,8 @@ from app.services.models.model_vente import Vente
 from datetime import date
 from typing import List
 from app.services.models.model_vente import VenteBase, LigneVente
-from app.accèsAuxDonnes.dao import vente_dao as VenteDAO
-from app.accèsAuxDonnes.dao import article_dao as ArticleDAO
+from app.accesAuxDonnes.dao import vente_dao as VenteDAO
+from app.accesAuxDonnes.dao import article_dao as ArticleDAO
 
 class VenteService:
 

@@ -1,9 +1,9 @@
-from  app.accèsAuxDonnes.database import create_connection
+from  app.accesAuxDonnes.database import create_connection
 
 def get_all_articles():
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM article")
+    cursor.execute("SELECT * FROM Article")
     result = cursor.fetchall()
     conn.close()
     return result
@@ -11,7 +11,7 @@ def get_all_articles():
 def get_article_by_id(article_id):
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM article WHERE id = %s", (article_id,))
+    cursor.execute("SELECT * FROM Article WHERE id = %s", (article_id,))
     result = cursor.fetchone()
     conn.close()
     return result
@@ -20,7 +20,7 @@ def insert_article(article):
     conn = create_connection()
     cursor = conn.cursor()
     sql = """
-        INSERT INTO article (titre, description, prix, categorie, disponible, vendeur_id)
+        INSERT INTO Article (titre, description, prix, categorie, disponible, id_utilisateur)
         VALUES (%s, %s, %s, %s, %s, %s)
     """
     values = (
@@ -40,7 +40,7 @@ def insert_article(article):
 def delete_article(article_id):
     conn = create_connection()
     cursor = conn.cursor()
-    cursor.execute("DELETE FROM article WHERE id = %s", (article_id,))
+    cursor.execute("DELETE FROM Article WHERE id = %s", (article_id,))
     conn.commit()
     conn.close()
     return {"message": "Article supprimé avec succès"}
@@ -51,7 +51,7 @@ def get_stock(article_id):
     """Retourne le stock disponible pour un article."""
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT stock FROM article WHERE id = %s", (article_id,))
+    cursor.execute("SELECT stock FROM Article WHERE id = %s", (article_id,))
     result = cursor.fetchone()
     conn.close()
     return result["stock"] if result else None
@@ -64,7 +64,7 @@ def update_stock(article_id, quantite):
     """
     conn = create_connection()
     cursor = conn.cursor()
-    cursor.execute("UPDATE article SET stock = stock + %s WHERE id = %s", (quantite, article_id))
+    cursor.execute("UPDATE Article SET stock = stock + %s WHERE id = %s", (quantite, article_id))
     conn.commit()
     conn.close()
     return {"message": "Stock mis à jour"}

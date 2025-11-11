@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.accèsAuxDonnes.database import create_connection
+from app.accesAuxDonnes.database import create_connection
 
 import os
 
