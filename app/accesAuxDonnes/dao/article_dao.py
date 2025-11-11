@@ -29,7 +29,7 @@ def insert_article(article):
         article.prix,
         article.categorie,
         article.disponible,
-        article.vendeur_id,
+        article.id_utilisateur,
     )
     cursor.execute(sql, values)
     conn.commit()

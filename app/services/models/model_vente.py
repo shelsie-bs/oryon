@@ -13,11 +13,11 @@ class LigneVente(BaseModel):
 
 
 class VenteBase(BaseModel):
-    id_acheteur: int
+    id_utilisateur: int
     date_vente: date
     lignes: List[LigneVente]
     status: Optional[str] = "en_attente"
-    prix_total: Optional[float] = None
+    prixTotal: Optional[float] = None
 
     class Config:
         from_attributes = True
@@ -26,11 +26,11 @@ class VenteBase(BaseModel):
         if not isinstance(other, VenteBase):
             return NotImplemented
         return (
-            self.id_acheteur == other.id_acheteur
+            self.id_utilisateur == other.id_utilisateur
             and self.date_vente == other.date_vente
             and self.lignes == other.lignes
             and self.status == other.status
-            and abs((self.prix_total or 0) - (other.prix_total or 0)) < 1e-6
+            and abs((self.prixTotal or 0) - (other.prixTotal or 0)) < 1e-6
         )
 
     def calculer_prix_total(self, articles: List[ArticleBase]) -> float:
@@ -39,7 +39,7 @@ class VenteBase(BaseModel):
             article = next((a for a in articles if a.id == ligne.id_article), None)
             if article:
                 total += ligne.calculer_prix_partiel(article)
-        self.prix_total = total
+        self.prixTotal = total
         return total
 
 

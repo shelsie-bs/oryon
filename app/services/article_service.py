@@ -12,9 +12,6 @@ from app.services.models.model_article import ArticleBase
 
 class ArticleService:
     def list_articles(self) -> List[ArticleBase]:
-        """
-        Récupère tous les articles depuis la base de données.
-        """
         articles_data = get_all_articles()
         return [ArticleBase(**a) for a in articles_data]
 

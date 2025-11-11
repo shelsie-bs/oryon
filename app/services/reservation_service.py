@@ -3,8 +3,7 @@ from app.accesAuxDonnes.dao import reservation_dao
 
 from datetime import date
 from typing import List
-from accesAuxDonnes.dao import reservation_dao, article_dao
-from models.model_reservation import ReservationBase, ReservationArticle
+from app.accesAuxDonnes.dao import reservation_dao, article_dao
 
 
 class ReservationService:

@@ -22,11 +22,10 @@ class VenteService:
 
             if not article:
                 raise ValueError(f"Article ID {ligne_base.id_article} non trouvé.")
-            if article["stock"] < ligne_base.quantite:
-                raise ValueError(f"Stock insuffisant pour l'article {article['titre']}.")
 
-            prix_unitaire = article["prix"]
+            prix_unitaire = float(article["prix"])
             montant_total += prix_unitaire * ligne_base.quantite
+
 
             ligne = LigneVente(
                 id_article=ligne_base.id_article,
@@ -35,16 +34,14 @@ class VenteService:
             lignes_finales.append(ligne)
 
         vente_a_enregistrer = VenteBase(
-            id=vente_data.id,
             id_utilisateur=vente_data.id_utilisateur,
             date_vente=vente_data.date_vente or date.today(),
-            lignes=lignes_finales
+            lignes=lignes_finales,
+            prixTotal=montant_total,
+            status="terminée"
         )
 
         inserted = self.vente_dao.insert_sale(vente_a_enregistrer)
-
-        for ligne in lignes_finales:
-            self.article_dao.update_stock(ligne.id_article, -ligne.quantite)
 
         return {
             "message": "Vente créée avec succès",

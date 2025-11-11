@@ -7,7 +7,7 @@ class ArticleBase(BaseModel):
     description: str
     categorie: str
     prix: float
-    vendeur_id: int
+    id_utilisateur: int
     disponible: bool
 
     def __eq__(self, other):
@@ -20,7 +20,7 @@ class ArticleBase(BaseModel):
             and self.categorie == other.categorie
             and self.disponible == other.disponible
             and abs(self.prix - other.prix) < 1e-6
-            and self.vendeur_id == other.vendeur_id
+            and self.id_utilisateur == other.id_utilisateur
         )
     
 class Article(ArticleBase):

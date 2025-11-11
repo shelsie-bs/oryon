@@ -67,7 +67,7 @@ def insert_reservation(reservation):
 def delete_reservation(reservation_id):
     conn = create_connection()
     cursor = conn.cursor()
-    cursor.execute("DELETE FROM reservation WHERE id = %s", (reservation_id,))
+    cursor.execute("DELETE FROM Reservation WHERE id = %s", (reservation_id,))
     conn.commit()
     conn.close()
     return {"message": "Réservation supprimée avec succès"}

@@ -48,7 +48,7 @@ CREATE TABLE Vente (
     id_utilisateur INT NULL,
     prixTotal DECIMAL(10,2) NOT NULL CHECK (prixTotal >= 0),
     date_vente DATE NOT NULL,
-    status ENUM('en_attente', 'payée', 'annulée') DEFAULT 'en_attente',
+    status ENUM('en_attente', 'payée', 'annulée', 'terminée') DEFAULT 'en_attente',
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id)
         ON DELETE SET NULL
 );

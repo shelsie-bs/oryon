@@ -1,6 +1,6 @@
 
 from typing import List
-from models import model_utilisateur
+from app.services.models import model_utilisateur
 from app.accesAuxDonnes.dao import utilisateur_dao
 
 
@@ -26,12 +26,12 @@ class UtilisateurService:
         user_data = self.dao.get_user_by_id(user_id)
         if not user_data:
             raise ValueError(f"Aucun utilisateur trouvé avec l’ID {user_id}")
-        return model_utilisateur(**user_data)
+        return model_utilisateur.UtilisateurBase(**user_data)
     
 
     def list_users(self) -> List[model_utilisateur.UtilisateurBase]:
         users_data = self.dao.get_all_users()
-        return [model_utilisateur(**u) for u in users_data]
+        return [model_utilisateur.UtilisateurBase(**u) for u in users_data]
     
 
     def delete_user(self, user_id: int) -> dict:
@@ -46,4 +46,4 @@ class UtilisateurService:
         user = next((u for u in users if u["email"] == email and u["motDePasse"] == motDePasse), None)
         if not user:
             raise ValueError("Email ou mot de passe invalide.")
-        return model_utilisateur(**user)
+        return model_utilisateur.UtilisateurBase(**user)

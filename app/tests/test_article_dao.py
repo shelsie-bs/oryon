@@ -15,7 +15,7 @@ def test_insert_article():
         description="Stockage rapide USB 3.0",
         categorie="Informatique",
         prix=15.99,
-        vendeur_id=5,
+        id_utilisateur=5,
         disponible=True
     )
 
