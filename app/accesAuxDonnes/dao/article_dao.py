@@ -16,6 +16,14 @@ def get_article_by_id(article_id):
     conn.close()
     return result
 
+def get_article_by_category(article_category):
+    conn = create_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM Article WHERE categorie = %s", (article_category,))
+    result = cursor.fetchall()
+    conn.close()
+    return result
+
 def get_article_by_title(article_title):
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)

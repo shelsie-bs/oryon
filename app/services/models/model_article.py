@@ -19,7 +19,7 @@ class ArticleBase(BaseModel):
             and self.description == other.description
             and self.categorie == other.categorie
             and self.disponible == other.disponible
-            and abs(self.prix - other.prix) < 1e-6
+            and round(self.prix, 2) == round(other.prix, 2)
             and self.id_utilisateur == other.id_utilisateur
         )
     

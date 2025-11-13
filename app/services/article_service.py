@@ -1,6 +1,7 @@
 from typing import List, Optional
 from app.accesAuxDonnes.dao.article_dao import (
     get_all_articles,
+    get_article_by_category,
     get_article_by_id,
     get_article_by_title,
     insert_article,
@@ -27,6 +28,12 @@ class ArticleService:
         if not article_data:
             return None
         return ArticleBase(**article_data)
+
+    def get_article_by_categorie(self, article_categorie) -> List[ArticleBase]:
+        articles_data = get_article_by_category(article_categorie)
+        if not articles_data:
+            return []
+        return [ArticleBase(**a) for a in articles_data]
 
 
     def create_article(self, article: ArticleBase):
