@@ -1,12 +1,12 @@
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 
 class ArticleBase(BaseModel):
     id: Optional[int] = None
-    titre: str
-    description: str
+    titre: str = Field(..., min_length=2, max_length=100, description="Titre de l'article")
+    description: str = Field(..., min_length=2, description="Description complète de l'article")
     categorie: str
-    prix: float
+    prix: float = Field(..., gt=0, description="Le prix doit être positif")
     id_utilisateur: int
     disponible: bool
 

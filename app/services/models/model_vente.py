@@ -1,12 +1,12 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import date
-from typing import List, Optional
+from typing import List, Literal, Optional
 from .model_article import ArticleBase
 
 
 class LigneVente(BaseModel):
     id_article: int
-    quantite: int
+    quantite: int = Field(..., gt=0)
 
     def calculer_prix_partiel(self, article: ArticleBase) -> float:
         return article.calculer_prix(self.quantite)
@@ -16,7 +16,7 @@ class VenteBase(BaseModel):
     id_utilisateur: int
     date_vente: date
     lignes: List[LigneVente]
-    status: Optional[str] = "en_attente"
+    status: Literal["en_attente", "en_cours", "terminée"] = "en_attente"
     prixTotal: Optional[float] = None
 
     class Config:

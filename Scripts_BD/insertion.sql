@@ -4,10 +4,10 @@ USE oryon_db;
 -- INSERT UTILISATEURS
 -- ==========================================
 INSERT INTO Utilisateur (nom, prenom, email, motDePasse, role, actif) VALUES
-('Martin', 'Luc', 'luc@mail.com', '1234', 'acheteur', TRUE),
-('Durand', 'Emma', 'emma@mail.com', 'abcd', 'vendeur', TRUE),
-('Dupont', 'Julie', 'julie@mail.com', 'xyz', 'vendeur', TRUE), 
-('Moreau', 'Antoine', 'antoine@mail.com', '0000', 'acheteur', TRUE),
+('Martin', 'Luc', 'luc@mail.com', '123456', 'acheteur', TRUE),
+('Durand', 'Emma', 'emma@mail.com', 'abcdef', 'vendeur', TRUE),
+('Dupont', 'Julie', 'julie@mail.com', 'uvwxyz', 'vendeur', TRUE), 
+('Moreau', 'Antoine', 'antoine@mail.com', '000000', 'acheteur', TRUE),
 ('Admin', 'Système', 'admin@oryon.com', 'adminpass', 'admin', TRUE);
 
 -- ==========================================

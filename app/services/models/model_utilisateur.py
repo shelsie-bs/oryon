@@ -1,13 +1,13 @@
-from pydantic import BaseModel
-from typing import Optional
+from pydantic import BaseModel, EmailStr, Field
+from typing import Literal, Optional
 
 
 class UtilisateurBase(BaseModel):
-    nom: str
-    prenom: str
-    email: str
-    motDePasse: str
-    role: str
+    nom: str = Field(..., min_length=2, max_length=50)
+    prenom: str = Field(..., min_length=2, max_length=50)
+    email: EmailStr
+    motDePasse: str = Field(..., min_length=6)
+    role: Literal["acheteur", "vendeur", "admin"]
     actif: bool
 
     def __eq__(self, other):

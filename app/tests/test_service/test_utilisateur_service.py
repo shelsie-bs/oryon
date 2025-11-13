@@ -32,7 +32,7 @@ def test_create_user():
     user_data = model_utilisateur.UtilisateurBase(
         nom="Jean",
         prenom="Dupont",
-        email="jean.dupont3@example.com",
+        email="jean.dupont4@example.com",
         motDePasse="motdepasse",
         password="motdepasse",
         role="acheteur",
