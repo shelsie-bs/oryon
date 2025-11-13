@@ -2,6 +2,7 @@ from typing import List, Optional
 from app.accesAuxDonnes.dao.article_dao import (
     get_all_articles,
     get_article_by_id,
+    get_article_by_title,
     insert_article,
     delete_article,
     get_stock,
@@ -16,19 +17,22 @@ class ArticleService:
         return [ArticleBase(**a) for a in articles_data]
 
     def get_article(self, article_id: int) -> Optional[ArticleBase]:
-        """
-        Récupère un article par son ID.
-        """
         article_data = get_article_by_id(article_id)
         if not article_data:
             return None
         return ArticleBase(**article_data)
+    
+    def get_article_by_titre(self, article_titre) -> Optional[ArticleBase]:
+        article_data = get_article_by_title(article_titre)
+        if not article_data:
+            return None
+        return ArticleBase(**article_data)
+
 
     def create_article(self, article: ArticleBase):
         if article.prix < 0:
             raise ValueError("Le prix d’un article ne peut pas être négatif.")
         
-        # Appel DAO
         return insert_article(article)
 
     def remove_article(self, article_id: int):
