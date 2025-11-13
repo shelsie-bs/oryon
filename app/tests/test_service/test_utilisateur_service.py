@@ -1,4 +1,5 @@
 # app/tests/test_service/test_utilisateur_service.py
+import uuid
 import pytest
 from app.services.utilisateur_service import UtilisateurService
 from app.services.models import model_utilisateur
@@ -32,7 +33,7 @@ def test_create_user():
     user_data = model_utilisateur.UtilisateurBase(
         nom="Jean",
         prenom="Dupont",
-        email="jean.dupont4@example.com",
+        email = f"jean_{uuid.uuid4().hex[:4]}@example.com",
         motDePasse="motdepasse",
         password="motdepasse",
         role="acheteur",
