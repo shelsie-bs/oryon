@@ -24,7 +24,7 @@ def test_create_sale():
 
     assert "Vente créée avec succès" in response["message"]
     assert response["vente_id"] is not None
-    assert response["prixTotal"] > 0
+    assert response["prix_total"] > 0
 
     vente_enregistree = service.get_sale_by_id(response["vente_id"])
     assert vente_enregistree is not None

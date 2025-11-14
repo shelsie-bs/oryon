@@ -38,7 +38,7 @@ class VenteService:
             date_vente=vente_data.date_vente or date.today(),
             lignes=lignes_finales,
             prixTotal=montant_total,
-            status="terminée"
+            status=vente_data.status
         )
 
         inserted = self.vente_dao.insert_sale(vente_a_enregistrer)
