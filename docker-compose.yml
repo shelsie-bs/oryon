@@ -15,24 +15,24 @@ services:
       - ./Scripts_BD/init.sql:/docker-entrypoint-initdb.d/1-init.sql
       - ./Scripts_BD/insertion.sql:/docker-entrypoint-initdb.d/2-insertion.sql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uuser", "-puserpass"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "db", "-uuser", "-puserpass"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 12
 
   api:
     build: .
     container_name: oryon_api
-    ports:
-      - "8001:8000"
     volumes:
       - .:/app
+    ports:
+      - "8001:8000"
     environment:
       DB_HOST: db
-      PYTHONPATH: /app
       DB_USER: user
       DB_PASSWORD: userpass
       DB_NAME: oryon_db
+      PYTHONPATH: /app
     depends_on:
       db:
         condition: service_healthy
@@ -41,22 +41,23 @@ services:
   tests:
     build: .
     container_name: oryon_tests
-    depends_on:
-      db:
-        condition: service_healthy
-      api:
-        condition: service_started
+    volumes:
+      - .:/app
     environment:
       DB_HOST: db
       DB_USER: user
       DB_PASSWORD: userpass
       DB_NAME: oryon_db
       PYTHONPATH: /app
-    volumes:
-      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
     command: bash -c "
-      echo 'MySQL est prêt !';
-      pytest -v app/tests/"
+      echo '🚀 Lancement des tests...';
+      pytest -v src/tests/
+      "
 
-volumes:
-  db_data:
+  volumes:
+    db_data:
