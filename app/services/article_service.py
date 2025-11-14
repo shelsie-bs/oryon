@@ -48,3 +48,15 @@ class ArticleService:
         if not article:
             raise ValueError(f"Article {article_id} introuvable.")
         return article.prix * quantite
+
+    def get_article_by_titre(self, article_titre) -> Optional[ArticleBase]:
+        article_data = get_article_by_title(article_titre)
+        if not article_data:
+            return None
+        return ArticleBase(**article_data)
+
+    def get_article_by_categorie(self, article_categorie) -> List[ArticleBase]:
+        articles_data = get_article_by_category(article_categorie)
+        if not articles_data:
+            return []
+        return [ArticleBase(**a) for a in articles_data]

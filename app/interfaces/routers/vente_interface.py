@@ -1,13 +1,15 @@
 from fastapi import APIRouter, HTTPException
 from app.services.models.model_vente import VenteBase
 from app.services.vente_service import VenteService
+from app.accesAuxDonnes.dao import article_dao
+from app.accesAuxDonnes.dao import vente_dao
 
 router = APIRouter(prefix="/ventes", tags=["Ventes"])
-service = VenteService()
+service = VenteService(vente_dao, article_dao)
 
 @router.get("/")
 def get_sales():
-    return service.get_all_sales()
+    return service.list_sales()
 
 @router.get("/{id}")
 def get_sale(id: int):

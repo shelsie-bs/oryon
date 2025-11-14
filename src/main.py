@@ -1,9 +1,5 @@
 from fastapi import FastAPI
 from app.accesAuxDonnes.database import create_connection
-from app.interfaces.routers.article_interface import router as article_router
-from app.interfaces.routers.utilisateur_interface import router as utilisateur_router
-from app.interfaces.routers.reservation_interface import router as reservation_router
-from app.interfaces.routers.vente_interface import router as vente_router
 
 app = FastAPI(
     title="Oryon API ",
@@ -11,10 +7,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.include_router(article_router)
-app.include_router(utilisateur_router)
-app.include_router(reservation_router)
-app.include_router(vente_router)
+
+from app.interfaces.routers import article_interface
+from app.interfaces.routers import utilisateur_interface
+from app.interfaces.routers import reservation_interface
+from app.interfaces.routers import vente_interface
+
+
 @app.get("/")
 def root():
     return {"message": "API Oryon opérationnelle",
@@ -33,3 +32,9 @@ def test_db():
     conn = create_connection()
     if conn:
         return {"message": "Connexion MySQL"}
+    
+
+app.include_router(article_interface.router)
+app.include_router(vente_interface.router)
+app.include_router(utilisateur_interface.router)
+app.include_router(reservation_interface.router)
