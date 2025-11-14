@@ -7,7 +7,7 @@ service = UtilisateurService()
 
 @router.get("/")
 def get_users():
-    return service.get_all_users()
+    return service.list_users()
 
 @router.get("/{id}")
 def get_user(id: int):

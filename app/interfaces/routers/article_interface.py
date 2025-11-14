@@ -34,4 +34,4 @@ def create_article(article: ArticleBase):
 
 @router.delete("/{id}")
 def delete_article(id: int):
-    return service.delete_article(id)
+    return service.remove_article(id)

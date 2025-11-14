@@ -155,6 +155,7 @@ Ce diagramme illustre les entités principales persistées dans la base de donn�
 
 ![Diagramme de classes du modèle](images/diagrammes/diagramme_classe_modele.png)
 
+![Diagramme des composants](images/diagrammes/composants.png)
 > - Un **Utilisateur** vend plusieurs **Articles**.  
 > - Un **Article** peut être **réservé** ou **vendu**. 
 > - Une **Vente** lie un **acheteur**, un **vendeur** et un **Article**. s 

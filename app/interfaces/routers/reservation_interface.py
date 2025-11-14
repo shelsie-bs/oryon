@@ -7,7 +7,7 @@ service = ReservationService()
 
 @router.get("/")
 def get_reservations():
-    return service.get_all_reservations()
+    return service.list_reservations()
 
 @router.get("/{id}")
 def get_reservation(id: int):
