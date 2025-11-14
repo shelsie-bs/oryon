@@ -3,7 +3,7 @@ from app.accesAuxDonnes.database import create_connection
 
 import os
 
-from app.interface.routers import router_article
+from app.interface.routers import router_rechercher_article
 
 app = FastAPI()
 
@@ -18,4 +18,4 @@ def test_db():
     if conn:
         return {"message": "Connexion MySQL"}
     
-app.include_router(router_article.router)
+app.include_router(router_rechercher_article.router)

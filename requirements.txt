@@ -2,6 +2,7 @@ fastapi
 uvicorn
 pydantic[email]
 requests
+httpx
 pytest
 pytest-bdd
 mysql-connector-python
