@@ -28,7 +28,7 @@ deploy:
   script:
     - ssh $USER@$HOST mkdir -p /home/$USER/oryon
     - scp -r ./* $USER@$HOST:/home/$USER/oryon
-    - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml build api-template"
-    - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml up --force-recreate -d api-template"
+    - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml build api"
+    - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml up --force-recreate -d api"
   only:
     - sprint4
