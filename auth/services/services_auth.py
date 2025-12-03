@@ -3,9 +3,9 @@ from fastapi import HTTPException
 from jose import jwt, JWTError, ExpiredSignatureError
 from starlette import status
 
-from auth.interface.model_view.model_view_token import TokenView
-from auth.config.env import settings
-from auth.interface.model_view.model_view_token_decoded import TokenViewDecoded
+from interface.model_view.model_view_token import TokenView
+from config.env import settings
+from interface.model_view.model_view_token_decoded import TokenViewDecoded
 
 
 def issue_token(username: str) -> TokenView:
@@ -51,7 +51,7 @@ def validate_token(token: str) -> TokenViewDecoded:
 
 def create_refresh_token(username: str) -> str:
     expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
-        days=7 
+        days=settings.REFRESH_TOKEN_EXPIRE_DAYS
     )
 
     payload = {

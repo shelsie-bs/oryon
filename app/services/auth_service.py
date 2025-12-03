@@ -7,7 +7,6 @@ from app.interfaces.model_view.model_view_token_decode import TokenViewDecoded
 from app.accesAuxDonnes.dao.utilisateur_dao import get_user_by_email
 from app.config.env import settings
 from app.services.security import get_password_hash, verify_password
-from auth.services.services_auth import create_access_token, validate_refresh_token
 
 # --- Authentification et génération de token ---
 def authenticate_and_issue_token(email: str, password: str) -> TokenView:
@@ -53,5 +52,22 @@ def validate_token(token: str) -> TokenViewDecoded:
     return TokenViewDecoded(**token_data)
 
 def refresh_access_token(refresh_token: str) -> str:
-    token_decoded = validate_refresh_token(refresh_token)  
-    return create_access_token(token_decoded.sub) 
+    try:
+        response = requests.post(
+            settings.TOKEN_REFRESH_ENDPOINT,
+            json={"refresh_token": refresh_token}
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Impossible de contacter le service Auth"
+        )
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=response.status_code,
+            detail=response.json().get("detail", "Erreur de rafraîchissement")
+        )
+
+    return response.json()["access_token"]
+

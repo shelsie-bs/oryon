@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from app.services.models import model_utilisateur
 from app.services.models.model_reservation import ReservationBase
 from app.services.reservation_service import ReservationService
 from app.services.utilisateur_service import UtilisateurService
@@ -19,10 +20,11 @@ def get_reservation(id: int):
     return reservation
 
 @router.post("/",
-            summary="Create a reservation (requires auth)",
-            dependencies=[Depends(Userservice.get_current_user)])
-def create_reservation(reservation: ReservationBase):
+            summary="Create a reservation (requires auth)")
+def create_reservation(reservation: ReservationBase,
+                       current_user: model_utilisateur.Utilisateur = Depends(Userservice.get_current_user)):
     try:
+        reservation.id_utilisateur = current_user.id
         return service.create_reservation(reservation)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

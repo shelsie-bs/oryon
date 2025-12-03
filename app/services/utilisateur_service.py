@@ -7,7 +7,6 @@ from app.interfaces.model_view.model_view_user import UserView
 from app.services.auth_service import get_password_hash, refresh_access_token, validate_token, verify_password
 from app.services.models import model_utilisateur
 from app.accesAuxDonnes.dao import utilisateur_dao
-from auth.services.services_auth import validate_refresh_token
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/utilisateurs/login")
 

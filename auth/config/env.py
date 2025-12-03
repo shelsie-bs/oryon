@@ -8,6 +8,10 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     AUTH_PROJECT_NAME: str = "Oryon Api_Auth"
     AUTH_API_VERSION: str = "0.0.0"
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    JWT_REFRESH_SECRET: str = "ORYONAPI_REFRESH_SECRET_KEY"
+
+
 
 settings = Settings()
 

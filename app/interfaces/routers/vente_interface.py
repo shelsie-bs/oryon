@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from app.services.models import model_utilisateur
 from app.services.models.model_vente import VenteBase
 from app.services.utilisateur_service import UtilisateurService
 from app.services.vente_service import VenteService
@@ -21,10 +22,11 @@ def get_sale(id: int):
     return sale
 
 @router.post("/",
-            summary="create sale (requires auth)",
-            dependencies=[Depends(userservice.get_current_user)])
-def create_sale(vente: VenteBase):
+            summary="create sale (requires auth)")
+def create_sale(vente: VenteBase,
+                current_user: model_utilisateur.Utilisateur = Depends(userservice.get_current_user)):
     try:
+        vente.id_utilisateur = current_user.id
         return service.create_sale(vente)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
