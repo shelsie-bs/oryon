@@ -1,4 +1,6 @@
 from app.accesAuxDonnes.database import create_connection
+from app.services.models.model_utilisateur import Utilisateur
+from app.services.security import get_password_hash
 
 def get_all_users():
     conn = create_connection()
@@ -16,7 +18,54 @@ def get_user_by_id(user_id):
     conn.close()
     return user
 
+def get_user_by_name(user_name):
+    conn = create_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM Utilisateur WHERE nom = %s", (user_name,))
+    user = cursor.fetchone()
+    conn.close()
+    return user
 
+def update_user_password(user_id: int, hashed_password: str):
+    conn = create_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("UPDATE utilisateurs SET motDePasse = %s WHERE id = %s",(user_id,hashed_password))
+    user = cursor.fetchone()
+    conn.close()
+    return user
+
+def insert_user(user):
+    conn = create_connection()
+    cursor = conn.cursor(dictionary=True)
+    sql = """
+        INSERT INTO Utilisateur (nom, prenom, email, motDePasse, role, actif)
+        VALUES (%s, %s, %s, %s, %s, %s)
+    """
+    hashed_password = get_password_hash(user.motDePasse.get_secret_value())
+    cursor.execute(sql, (user.nom, user.prenom, user.email, hashed_password, user.role, user.actif))
+    conn.commit()
+    user_id = cursor.lastrowid
+    conn.close()
+    return Utilisateur(
+        id=user_id,
+        nom=user.nom,
+        prenom=user.prenom,
+        email=user.email,
+        motDePasse=hashed_password,
+        role=user.role,
+        actif=user.actif
+    )
+
+
+def get_user_by_email(email):
+    conn = create_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM Utilisateur WHERE email = %s", (email,))
+    user = cursor.fetchone()
+    conn.close()
+    return user
+
+'''
 def insert_user(user):
     conn = create_connection()
     cursor = conn.cursor()
@@ -29,7 +78,7 @@ def insert_user(user):
     user_id = cursor.lastrowid
     conn.close()
     return {"message": "Utilisateur ajouté avec succès", "id": user_id}
-
+'''
 
 def delete_user(user_id):
     conn = create_connection()

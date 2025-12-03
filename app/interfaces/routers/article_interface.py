@@ -1,10 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from app.services.models.model_article import ArticleBase
 from app.services.article_service import ArticleService
 from starlette import status
 
+from app.services.utilisateur_service import UtilisateurService
+
 router = APIRouter(prefix="/articles", tags=["Articles"])
 service = ArticleService()
+userservice = UtilisateurService()
 
 @router.get("/")
 def get_articles():
@@ -25,13 +28,17 @@ def get_article_by_category_route(article_categorie: str):
     return articles
 
 
-@router.post("/")
+@router.post("/",
+            summary="create article (requires auth)",
+            dependencies=[Depends(userservice.get_current_user)])
 def create_article(article: ArticleBase):
     try:
         return service.create_article(article)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@router.delete("/{id}")
+@router.delete("/{id}",
+            summary="delete article (requires auth)",
+            dependencies=[Depends(userservice.get_current_user)])
 def delete_article(id: int):
     return service.remove_article(id)

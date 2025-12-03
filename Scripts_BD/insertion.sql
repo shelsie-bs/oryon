@@ -4,21 +4,32 @@ USE oryon_db;
 -- INSERT UTILISATEURS
 -- ==========================================
 INSERT INTO Utilisateur (nom, prenom, email, motDePasse, role, actif) VALUES
-('Martin', 'Luc', 'luc@mail.com', '123456', 'acheteur', TRUE),
-('Durand', 'Emma', 'emma@mail.com', 'abcdef', 'vendeur', TRUE),
-('Dupont', 'Julie', 'julie@mail.com', 'uvwxyz', 'vendeur', TRUE), 
-('Moreau', 'Antoine', 'antoine@mail.com', '000000', 'acheteur', TRUE),
-('Admin', 'Système', 'admin@oryon.com', 'adminpass', 'admin', TRUE);
+('Martin', 'Luc', 'luc@mail.com', '$2b$12$SqheqZ2BiOJ2A0Pzr2GlWORBsm8HIBgAUn5EOjjm.h8WKz4FRCFRu', 'acheteur', TRUE),/*123456*/
+('Durand', 'Emma', 'emma@mail.com', '$2b$12$LTuMNhTfJ877Z05.yFKQuukZ3ci4juNGURtkn76UcRjHHdtojnZ9.', 'vendeur', TRUE),/*abcdef*/
+('Dupont', 'Julie', 'julie@mail.com', '$2b$12$cJKPbrAGm6r4TDewml6m9uPNqjCjGaLx/vXhoSXvC4LbCFctPDjKO', 'vendeur', TRUE), /*uvwxyz*/
+('Moreau', 'Antoine', 'antoine@mail.com', '$2b$12$Erv4TCgMUKdsw2eVzlPhGelN.YEZPcrqYlMpSxMlgal.t/4YKuJGe', 'acheteur', TRUE),/*000000*/
+('Admin', 'Système', 'admin@oryon.com', '$2b$12$48XjqgLaigA6xM4WvtjkSeM7fvLOR6BdWbiPOJ6VGQ/Ga9GW/cAKG', 'admin', TRUE); /*adminpass*/
 
 -- ==========================================
 -- INSERT ARTICLES
 -- ==========================================
 INSERT INTO Article (titre, description, categorie, prix, disponible, stock, id_utilisateur) VALUES
-('Café Arabica', 'Café 100% arabica de Colombie', 'Boisson', 12.50, TRUE, 20, 2),
-('Thé Vert Bio', 'Thé vert naturel sans additifs', 'Boisson', 9.90, TRUE, 35, 1),
-('Tasse artisanale', 'Tasse faite main en céramique', 'Accessoire', 15.00, TRUE, 10, 3),
-('Chocolat Noir 85%', 'Tablette artisanale équitable', 'Alimentation', 7.80, TRUE, 25, 3),
-('Mug en bambou', 'Écologique et réutilisable', 'Accessoire', 11.50, TRUE, 15, 1);
+-- Électronique
+('Casque Bluetooth JBL Tune 510BT', 'Casque sans fil en bon état, autonomie 40h', 'Électronique', 35.00, TRUE, 5, 2),
+('Clé USB 64Go SanDisk', 'Clé USB utilisée pour les cours, formatée et prête à l’usage', 'Électronique', 10.00, TRUE, 15, 1),
+('Souris Logitech M185', 'Souris sans fil compacte, parfaite pour un ordinateur portable', 'Électronique', 12.00, TRUE, 8, 3),
+
+-- Livres usagés
+('Mathématiques pour ingénieurs', 'Livre universitaire usagé, quelques surlignages', 'Livre', 18.00, TRUE, 12, 1),
+('Psychologie générale – 3e édition', 'Livre en bon état, idéal pour cours de psycho 101', 'Livre', 14.00, TRUE, 6, 2),
+('Introduction au SQL', 'Livre usagé, parfait pour apprendre les bases des bases de données', 'Livre', 9.50, TRUE, 7, 3),
+
+-- Accessoires
+('Sac à dos Herschel', 'Sac à dos noir, parfait pour transporter un laptop', 'Accessoire', 25.00, TRUE, 4, 2),
+('Calculatrice scientifique Casio FX-300MS', 'Fonctionne très bien, idéale pour examens', 'Accessoire', 15.00, TRUE, 10, 1),
+('Gourde thermos 500ml', 'Garde au froid 12h, parfaite pour les cours', 'Accessoire', 8.00, TRUE, 20, 3),
+('Organiseur de bureau', 'Petit range-stylos et accessoires, comme neuf', 'Accessoire', 6.00, TRUE, 10, 1);
+
 
 -- ==========================================
 -- INSERT VENTES

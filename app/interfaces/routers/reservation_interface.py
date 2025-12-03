@@ -1,9 +1,11 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from app.services.models.model_reservation import ReservationBase
 from app.services.reservation_service import ReservationService
+from app.services.utilisateur_service import UtilisateurService
 
 router = APIRouter(prefix="/reservations", tags=["Réservations"])
 service = ReservationService()
+Userservice = UtilisateurService()
 
 @router.get("/")
 def get_reservations():
@@ -16,13 +18,17 @@ def get_reservation(id: int):
         raise HTTPException(status_code=404, detail="Réservation introuvable")
     return reservation
 
-@router.post("/")
+@router.post("/",
+            summary="Create a reservation (requires auth)",
+            dependencies=[Depends(Userservice.get_current_user)])
 def create_reservation(reservation: ReservationBase):
     try:
         return service.create_reservation(reservation)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@router.delete("/{id}")
+@router.delete("/{id}",
+            summary="Delete reservation (requires auth)",
+            dependencies=[Depends(Userservice.get_current_user)])
 def delete_reservation(id: int):
     return service.delete_reservation(id)

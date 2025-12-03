@@ -6,3 +6,10 @@ pytest
 pytest-bdd
 mysql-connector-python
 python-dotenv
+pydantic-settings
+python-jose
+starlette
+python-multipart
+jose
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1

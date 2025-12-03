@@ -19,9 +19,28 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+    
+  auth:
+    environment:
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 2
+    container_name: oryon_auth
+    build:
+      context: .
+      dockerfile: Dockerfile.auth
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
 
   api:
-    build: .
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
     container_name: oryon_api
     volumes:
       - .:/app
@@ -33,13 +52,23 @@ services:
       DB_PASSWORD: userpass
       DB_NAME: oryon_db
       PYTHONPATH: /app
+      # AUTH
+      
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 2
+      JWT_TOKEN_PREFIX: Bearer
+
     depends_on:
       db:
         condition: service_healthy
     command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 
   tests:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.api
     container_name: oryon_tests
     volumes:
       - .:/app
@@ -49,6 +78,12 @@ services:
       DB_PASSWORD: userpass
       DB_NAME: oryon_db
       PYTHONPATH: /app
+
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 1
+      REFRESH_TOKEN_EXPIRE_DAYS: 1
+
     depends_on:
       db:
         condition: service_healthy
