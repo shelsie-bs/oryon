@@ -136,7 +136,7 @@
 ### Diagramme entité-relation
 ![Diagramme entité-relation](images/diagrammes/diagramme_entité-relation.png)
 
-## ✅ Critères d’acceptation des récits utilisateurs
+## Critères d’acceptation des récits utilisateurs
 
 | # | Récits utilisateurs | Critères d’acceptation |
 |---|-------------|------------------------|
@@ -161,3 +161,29 @@ Ce diagramme illustre les entités principales persistées dans la base de donn�
 > - Une **Vente** lie un **acheteur**, un **vendeur** et un **Article**. s 
 > - Une **Réservation** précède généralement une **Vente**. 
 
+# Sprint 4 \- API "Oryon"
+
+
+# Deploiement et utilisation - API "Oryon"
+
+Cette section explique comment exécuter l’API Oryon en local, comment lancer les tests et comment déployer le projet sur le serveur **Idefix**.
+
+---
+
+## 1. Prérequis
+
+Avant d'utiliser ou déployer l'API, assurez-vous d’avoir :
+
+- **Docker Desktop** (obligatoire)
+- **Docker Compose**
+- **Python 3.12+** (optionnel si tests en local)
+- Accès SSH au serveur **Idefix** pour le déploiement
+
+---
+
+## 2. Lancer l’API en local (Docker)
+
+Depuis la racine du projet :
+
+```bash
+docker-compose up --build

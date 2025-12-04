@@ -69,8 +69,16 @@ def refresh_token(
         refresh_token=refresh_token_cookie 
     )
 
-@router.get("/me", 
-            response_model=model_utilisateur.Utilisateur) 
+
+def require_admin(current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut effectuer cette action"
+        )
+    return current_user
+
+@router.get("/me", response_model=model_utilisateur.Utilisateur)
 def me(current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)):
     return current_user
 
@@ -102,7 +110,11 @@ def create_user(user: UtilisateurBase):
         raise HTTPException(status_code=400, detail=str(e))
 
 @router.delete("/{id}",
-            summary="Delete a user (requires auth)",
-            dependencies=[Depends(service.get_current_user)])
+            summary="Delete a user (ADMIN ONLY)",
+            dependencies=[Depends(require_admin)])   # 🔥 SEUL ADMIN
 def delete_user(id: int):
-    return service.delete_user(id)
+    deleted = service.delete_user(id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
+    return {"message": "Utilisateur supprimé avec succès"}
+

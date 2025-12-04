@@ -49,3 +49,29 @@ def create_article(
             dependencies=[Depends(userservice.get_current_user)])
 def delete_article(id: int):
     return service.remove_article(id)
+
+
+@router.put("/{article_id}/stock",
+            summary="Mettre à jour le stock d’un article (ADMIN seulement)")
+def update_article_stock(
+    article_id: int,
+    quantite: int,
+    current_user: model_utilisateur.Utilisateur = Depends(userservice.get_current_user)
+):
+
+    # 🔐 Vérification du rôle admin
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut modifier le stock."
+        )
+
+    try:
+        return service.update_stock_article(article_id, quantite)
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erreur serveur : {str(e)}")
+
