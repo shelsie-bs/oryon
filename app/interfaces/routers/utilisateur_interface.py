@@ -16,7 +16,7 @@ def login_user(form_data: OAuth2PasswordRequestForm = Depends()) -> TokenView:
 
 @router.post("/register", status_code=201, summary="Register a new user")
 def register_user(user: UtilisateurCreate) -> UserView:
-    return convert_to_user_view(create_user(user))
+    return convert_to_user_view(service.create_user(user))
 """
 @router.post("/token/refresh")
 def refresh_token(refresh_token: str = Cookie(None)):
@@ -33,6 +33,15 @@ def refresh_token(token_data: TokenView):
     return {"access_token": new_access}
 """
 
+
+
+def require_admin(current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut effectuer cette action"
+        )
+    return current_user
 
 @router.get("/me", response_model=model_utilisateur.Utilisateur)
 def me(current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)):
@@ -66,7 +75,11 @@ def create_user(user: UtilisateurBase):
         raise HTTPException(status_code=400, detail=str(e))
 
 @router.delete("/{id}",
-            summary="Delete a user (requires auth)",
-            dependencies=[Depends(service.get_current_user)])
+            summary="Delete a user (ADMIN ONLY)",
+            dependencies=[Depends(require_admin)])   # 🔥 SEUL ADMIN
 def delete_user(id: int):
-    return service.delete_user(id)
+    deleted = service.delete_user(id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
+    return {"message": "Utilisateur supprimé avec succès"}
+
