@@ -1,5 +1,8 @@
-from fastapi import APIRouter, Cookie, Depends, Form, HTTPException, Request
+from typing import Union
+from fastapi import APIRouter, Body, Cookie, Depends, HTTPException, Response
+from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
+from pydantic import BaseModel
 from app.interfaces.model_view.model_view_token import TokenView
 from app.interfaces.model_view.model_view_user import UserView
 from app.services.auth_service import authenticate_and_issue_token
@@ -11,30 +14,63 @@ router = APIRouter(prefix="/utilisateurs", tags=["Utilisateurs"])
 service = UtilisateurService()
 
 @router.post("/login", summary="Login a user")
-def login_user(form_data: OAuth2PasswordRequestForm = Depends()) -> TokenView:
-    return authenticate_and_issue_token(email=form_data.username, password=form_data.password)
+def login_user(response: Response, form_data: OAuth2PasswordRequestForm = Depends()) -> TokenView:
+    token_data = authenticate_and_issue_token(email=form_data.username, password=form_data.password)
+
+    response.set_cookie(
+        key="access_token",
+        value=token_data.access_token, 
+        httponly=True,       
+        samesite="lax",      
+        # secure=True,       
+        max_age=3600,        
+    )
+
+    response.set_cookie(
+        key="refresh_token", 
+        value=token_data.refresh_token, 
+        httponly=True,
+        samesite="lax",
+        max_age=7 * 24 * 3600, 
+        # secure=True,
+    )
+
+    return token_data
 
 @router.post("/register", status_code=201, summary="Register a new user")
 def register_user(user: UtilisateurCreate) -> UserView:
     return convert_to_user_view(create_user(user))
-"""
-@router.post("/token/refresh")
-def refresh_token(refresh_token: str = Cookie(None)):
-    if not refresh_token:
-        raise HTTPException(status_code=400, detail="Refresh token missing")
-    new_access = service.refresh_access_token(refresh_token)
-    return {"access_token": new_access}
-@router.post("/token/refresh")
-def refresh_token(token_data: TokenView):
-    if not token_data.refresh_token:
-        raise HTTPException(status_code=400, detail="Refresh token missing")
+
+@router.post("/refresh", status_code=200, summary="Refresh access token")
+def refresh_token(
+    response: Response, 
+    refresh_token_cookie: Union[str, None] = Cookie(default=None, alias="refresh_token")
+) -> TokenView: 
     
-    new_access = service.refresh_access_token(token_data.refresh_token)
-    return {"access_token": new_access}
-"""
+    if not refresh_token_cookie:
+        raise HTTPException(
+            status_code=401, 
+            detail="Refresh token manquant."
+        )
+    
+    new_access = service.refresh_access_token(refresh_token_cookie)
+    
+    response.set_cookie(
+        key="access_token",
+        value=new_access,
+        httponly=True, 
+        samesite="lax", 
+        max_age=3600, 
+    )
+    
+    return TokenView(
+        access_token=new_access,
+        token_type="bearer", 
+        refresh_token=refresh_token_cookie 
+    )
 
-
-@router.get("/me", response_model=model_utilisateur.Utilisateur)
+@router.get("/me", 
+            response_model=model_utilisateur.Utilisateur) 
 def me(current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)):
     return current_user
 

@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Body, Depends, Form, HTTPException
+from pydantic import BaseModel
 from starlette import status
 
 from interface.model_view.model_view_token_decoded import TokenViewDecoded
@@ -15,8 +16,23 @@ def authenticate(username: str = Form(...)):
 def validate(token: str = Form(...)) -> TokenViewDecoded:
     return validate_token(token)
 
+"""
 @router.post("/token/refresh", status_code=status.HTTP_200_OK)
-def refresh_access_token(refresh_token: str = Body(...)):
+def refresh_access_token(refresh_token: str = Form(...)):
+    from services.services_auth import validate_refresh_token
+
+    token_data = validate_refresh_token(refresh_token)
+    new_access_token = create_access_token(token_data.sub)
+    return {"access_token": new_access_token}
+"""
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+@router.post("/token/refresh", status_code=status.HTTP_200_OK)
+def refresh_access_token(request: RefreshTokenRequest): 
+    refresh_token = request.refresh_token
+    
     from services.services_auth import validate_refresh_token
 
     token_data = validate_refresh_token(refresh_token)
