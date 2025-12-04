@@ -108,10 +108,33 @@ def create_user(user: UtilisateurBase):
         return service.create_user(user)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+    
+@router.put("/{user_id}/statut",
+            summary="Mettre à jour le statut d'un utilisateur (ADMIN seulement)")
+def update_user_status(
+    user_id: int,
+    statut: bool,
+    current_user: model_utilisateur.Utilisateur = Depends(service.get_current_user)
+):
+
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut changer le statut d'un autre utilisateur."
+        )
+
+    try:
+        return service.update_statut_user( user_id, statut)
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erreur serveur : {str(e)}")
 
 @router.delete("/{id}",
             summary="Delete a user (ADMIN ONLY)",
-            dependencies=[Depends(require_admin)])   # 🔥 SEUL ADMIN
+            dependencies=[Depends(require_admin)]) 
 def delete_user(id: int):
     deleted = service.delete_user(id)
     if not deleted:

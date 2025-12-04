@@ -74,8 +74,19 @@ class UtilisateurService:
         user = self.dao.get_user_by_email(token_decoded.sub)
         if not user:
             raise HTTPException(status_code=401, detail="Utilisateur introuvable")
+        if not user["actif"]:
+            raise HTTPException(
+                status_code=403, 
+                detail="Accès refusé. Le compte est désactivé."
+            )
         return model_utilisateur.Utilisateur(**user)
     
+    def update_statut_user(self,user_id: int, actif:bool)-> model_utilisateur.UtilisateurBase:
+        user_data = self.dao.update_user_statut(user_id,actif)
+        if not user_data:
+            raise ValueError(f"Erreur dans la mise a jour du statut")
+        return model_utilisateur.UtilisateurBase(**user_data)
+        
     
     def refresh_access_token(self, refresh_token: str) -> str:
         return refresh_access_token(refresh_token)

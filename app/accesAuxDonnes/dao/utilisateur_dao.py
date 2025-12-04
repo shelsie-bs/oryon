@@ -26,10 +26,12 @@ def get_user_by_name(user_name):
     conn.close()
     return user
 
-def update_user_password(user_id: int, hashed_password: str):
+def update_user_statut(user_id: int, actif:bool):
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("UPDATE utilisateurs SET motDePasse = %s WHERE id = %s",(user_id,hashed_password))
+    cursor.execute("UPDATE Utilisateur SET actif = %s WHERE id = %s",(actif,user_id))
+    conn.commit() 
+    cursor.execute("SELECT * FROM Utilisateur WHERE id = %s", (user_id,))
     user = cursor.fetchone()
     conn.close()
     return user
