@@ -17,8 +17,8 @@
 - [Critères d’acceptation](#critères-dacceptation-des-récits-utilisateurs)
 - [Sprint 3 – Modèle & Composants](#sprint-3--api-oryon)
 - [Sprint 4 – Authentification](#sprint-4--api-oryon)
-- [Déploiement et utilisation](#déploiement-et-utilisation---api-oryon)
-- [📘 Accéder à la documentation Swagger](#-accéder-à-la-documentation-swagger)
+- [Déploiement et utilisation](#deploiement-et-utilisation---api-oryon)
+- [📘 Accéder à la documentation Swagger](#3.acceder-à-la-documentation-swagger)
 
 ---
 
