@@ -30,8 +30,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.auth
-    ports:
-      -8002-8000
     depends_on:
       db:
         condition: service_healthy
