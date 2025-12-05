@@ -81,6 +81,12 @@ def refresh_token(
         samesite="lax", 
         max_age=3600, 
     )
+    response.delete_cookie(
+        key="refresh_token",
+        httponly=True,
+        samesite="lax",
+        # secure=True, # Décommenter en prod
+    )
     
     return TokenView(
         access_token=new_access,

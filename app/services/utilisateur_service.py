@@ -38,7 +38,7 @@ async def get_current_token_hybrid(
          return token_cookie
     raise HTTPException(
         status_code=401,
-        detail="Non authentifié. Jeton d'accès manquant (Header ou Cookie).",
+        detail="Non authentifié. Jeton d'accès manquant.",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
@@ -65,7 +65,6 @@ class UtilisateurService:
 
     def list_users(self) -> List[model_utilisateur.UtilisateurBase]:
         users_data = self.dao.get_all_users()
-        #return [model_utilisateur.UtilisateurBase(**u) for u in users_data]
         return [UserView(**u) for u in users_data]
     
 
