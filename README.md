@@ -1,3 +1,26 @@
+# 🚀 API Oryon – Documentation
+
+![Version](https://img.shields.io/badge/Version-1.0-blue?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?style=for-the-badge&logo=fastapi)
+
+---
+
+# 📑 Table des matières
+- [Sprint 1 – Problématique & Analyse](#sprint-1--api-oryon)
+- [Acteurs](#acteurs)
+- [Personnas](#personnas)
+- [Cas d'utilisation](#cas-dutilisation)
+- [Authentification et droits](#authentification-et-droits)
+- [Diagrammes](#diagrammes)
+- [Requêtes Postman](#requêtes-postman)
+- [Sprint 2 – Modèle relationnel](#sprint-2--api-oryon)
+- [Critères d’acceptation](#critères-dacceptation-des-récits-utilisateurs)
+- [Sprint 3 – Modèle & Composants](#sprint-3--api-oryon)
+- [Sprint 4 – Authentification](#sprint-4--api-oryon)
+- [Déploiement et utilisation](#deploiement-et-utilisation---api-oryon)
+
+---
+
 # Sprint 1 \- API "Oryon"
 
 ## Description de la problématique
@@ -125,8 +148,15 @@
 ### Diagramme de cas d'utilisation(admin)
 ![Diagramme de cas d’utilisation](images/diagrammes/cas_utilisation/Admin.png)
 
-## Simulation des requêtes sur postman
+---
+
+# Requêtes Postman
+
+Workspace Postman : 
 - Lien https://shelsiebenj-4110785.postman.co/workspace/Oryon_API~702796f3-80c2-4f7b-8a34-80221e8db3a3/collection/48024470-a96663fd-f985-4a4d-8cea-790bb7112161?action=share&source=copy-link&creator=48024470
+
+---
+
 
 # Sprint 2 \- API "Oryon"
 
@@ -135,6 +165,9 @@
 
 ### Diagramme entité-relation
 ![Diagramme entité-relation](images/diagrammes/diagramme_entité-relation.png)
+
+---
+
 
 ## Critères d’acceptation des récits utilisateurs
 
@@ -148,9 +181,12 @@
 | 6 | **Superviser les utilisateurs (admin)** | - L’administrateur peut consulter la liste complète des utilisateurs.<br>- Il peut désactiver, supprimer ou réactiver un compte.<br>- Les actions sont enregistrées et visibles dans l’interface admin.<br>- Une action invalide (ex : suppression de soi-même) renvoie une erreur 404. |
 
 
+---
+
+
 # Sprint 3 \- API "Oryon"
 
-### 🧩 Diagramme de classes du modèle (base de données)
+### Diagramme de classes du modèle (base de données)
 Ce diagramme illustre les entités principales persistées dans la base de données Oryon.
 
 ![Diagramme de classes du modèle](images/diagrammes/diagramme_classe_modele.png)
@@ -161,8 +197,31 @@ Ce diagramme illustre les entités principales persistées dans la base de donn�
 > - Une **Vente** lie un **acheteur**, un **vendeur** et un **Article**. s 
 > - Une **Réservation** précède généralement une **Vente**. 
 
-# Sprint 4 \- API "Oryon"
+---
 
+
+# Sprint 4 – API "Oryon"
+
+# Authentification (JWT + rôles + sécurité)
+
+Objectif : implémenter un système d’authentification sécurisé permettant de :
+
+- Se connecter  
+- Recevoir un token JWT  
+- Accéder à des routes protégées  
+- Différencier les rôles **admin** et **étudiant**
+
+---
+
+## 1. Hash du mot de passe (bcrypt)
+
+- Hash automatique avant l’enregistrement  
+- Vérification lors du login
+
+Exemple :
+python
+hashed_pw = bcrypt.hash(password)
+bcrypt.verify(password, hashed_pw)
 
 # Deploiement et utilisation - API "Oryon"
 
@@ -185,5 +244,19 @@ Avant d'utiliser ou déployer l'API, assurez-vous d’avoir :
 
 Depuis la racine du projet :
 
-```bash
+bash
 docker-compose up --build
+
+
+## 3. Accéder à l’API déployée
+🔗 Base URL :
+
+http://idefix.dti.crosemont.quebec:10165/
+
+🔗 Swagger UI :
+
+http://idefix.dti.crosemont.quebec:10165/docs
+
+🔗 Redoc :
+
+http://idefix.dti.crosemont.quebec:10165/redoc
