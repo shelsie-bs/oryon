@@ -26,7 +26,7 @@ deploy:
   before_script:
     - *prepare_contexte
   script:
-    - ssh $USER@$HOST mkdir -p /home/$USER/oryon    
+    - ssh $USER@$HOST mkdir -p /home/$USER/oryon
     - find . -type d -name "__pycache__" -exec rm -rf {} +
     - find . -type f -name "*.pyc" -delete
     - scp -r ./* $USER@$HOST:/home/$USER/oryon

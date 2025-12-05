@@ -15,7 +15,7 @@ services:
       - ./Scripts_BD/init.sql:/docker-entrypoint-initdb.d/1-init.sql
       - ./Scripts_BD/insertion.sql:/docker-entrypoint-initdb.d/2-insertion.sql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "db", "-uuser", "-puserpass"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "oryon_db", "-uuser", "-puserpass"]
       interval: 5s
       timeout: 3s
       retries: 12
@@ -47,7 +47,7 @@ services:
     ports:
       - "${PORT:-8001}:8000"
     environment:
-      DB_HOST: db
+      DB_HOST: oryon_db
       DB_USER: user
       DB_PASSWORD: userpass
       DB_NAME: oryon_db
