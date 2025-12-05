@@ -6,7 +6,7 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "mariadb+pymysql://apiuser:apipassword@db:3306/apidb?charset=utf8mb4"
     SECRET_KEY: str = "THIS_IS_NOT_SECURE"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 20
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1
     PROJECT_NAME: str = "Oryon Api"
     API_VERSION: str = "0.0.0"
     TOKEN_ENDPOINT: str = "http://auth:8000/token"

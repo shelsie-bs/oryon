@@ -37,6 +37,25 @@ def login_user(response: Response, form_data: OAuth2PasswordRequestForm = Depend
 
     return token_data
 
+@router.post("/logout", 
+             summary="Déconnecte l'utilisateur en supprimant les jetons.",
+             dependencies=[Depends(service.get_current_user)])
+def logout_user(response: Response):
+    response.delete_cookie(
+        key="access_token",
+        httponly=True,
+        samesite="lax",
+    )
+    
+    response.delete_cookie(
+        key="refresh_token",
+        httponly=True,
+        samesite="lax",
+        # secure=True, # Décommenter en prod
+    )
+     
+    return {"message": "Déconnexion réussie"}
+
 @router.post("/register", status_code=201, summary="Register a new user")
 def register_user(user: UtilisateurCreate) -> UserView:
     return convert_to_user_view(create_user(user))

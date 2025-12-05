@@ -8,6 +8,8 @@ from app.services.auth_service import get_password_hash, refresh_access_token, v
 from app.services.models import model_utilisateur
 from app.accesAuxDonnes.dao import utilisateur_dao
 
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/utilisateurs/login")
+
 def get_current_token_combined(
     request: Request,
     token_cookie: Union[str, None] = Cookie(default=None, alias="access_token")
@@ -22,6 +24,21 @@ def get_current_token_combined(
     raise HTTPException(
         status_code=401,
         detail="Non authentifié. Jeton d'accès manquant.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+async def get_current_token_hybrid(
+    token_bearer: str = Depends(oauth2_scheme),
+    
+    token_cookie: Union[str, None] = Cookie(default=None, alias="access_token"),
+) -> str:
+    if token_bearer:
+        return token_bearer
+    if token_cookie:
+         return token_cookie
+    raise HTTPException(
+        status_code=401,
+        detail="Non authentifié. Jeton d'accès manquant (Header ou Cookie).",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
@@ -64,8 +81,14 @@ class UtilisateurService:
         user = self.dao.get_user_by_email(email)
         if not user or not verify_password(motDePasse, user["motDePasse"]):
             raise HTTPException(status_code=401, detail="Email ou mot de passe invalide")
+        if not user["actif"]:
+            raise HTTPException(
+                status_code=403, 
+                detail="Accès refusé. Le compte est désactivé."
+            )
         return model_utilisateur.Utilisateur(**user)
 
+    
     def get_current_user(self, 
         token: str = Depends(get_current_token_combined)
     ) -> model_utilisateur.Utilisateur:
@@ -80,7 +103,21 @@ class UtilisateurService:
                 detail="Accès refusé. Le compte est désactivé."
             )
         return model_utilisateur.Utilisateur(**user)
-    
+    '''
+
+    def get_current_user(self, token: str = Depends(get_current_token_hybrid)) -> model_utilisateur.Utilisateur:
+        token_decoded = validate_token(token)
+        user = self.dao.get_user_by_email(token_decoded.sub)
+        if not user:
+            raise HTTPException(status_code=401, detail="Utilisateur introuvable")
+        if not user["actif"]:
+            raise HTTPException(
+                status_code=403, 
+                detail="Accès refusé. Le compte est désactivé."
+            )
+        return model_utilisateur.Utilisateur(**user)
+    '''
+   
     def update_statut_user(self,user_id: int, actif:bool)-> model_utilisateur.UtilisateurBase:
         user_data = self.dao.update_user_statut(user_id,actif)
         if not user_data:
