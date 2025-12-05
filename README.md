@@ -18,7 +18,6 @@
 - [Sprint 3 – Modèle & Composants](#sprint-3--api-oryon)
 - [Sprint 4 – Authentification](#sprint-4--api-oryon)
 - [Déploiement et utilisation](#deploiement-et-utilisation---api-oryon)
-- [📘 Accéder à la documentation Swagger](#3.acceder-à-la-documentation-swagger)
 
 ---
 
