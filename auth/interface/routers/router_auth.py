@@ -2,7 +2,7 @@ from fastapi import APIRouter, Body, Depends, Form, HTTPException
 from pydantic import BaseModel
 from starlette import status
 
-from auth.interface.model_view.model_view_token_refresh import RefreshTokenRequest
+from interface.model_view.model_view_token_refresh import RefreshTokenRequest
 from interface.model_view.model_view_token_decoded import TokenViewDecoded
 from services.services_auth import create_access_token, issue_token, validate_token
 
