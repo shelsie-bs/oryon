@@ -33,4 +33,4 @@ deploy:
     - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml build api"
     - ssh $USER@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER/oryon/docker-compose.yml up --force-recreate -d api"
   only:
-    - sprint4
+    - remise_final
