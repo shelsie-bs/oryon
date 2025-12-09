@@ -31,7 +31,7 @@ services:
       context: .
       dockerfile: Dockerfile.auth
     ports:
-      - "${PORT:-8002}:8000"
+      - "${PORT2:-8002}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -47,7 +47,7 @@ services:
     volumes:
       - .:/app
     ports:
-      - "${PORT:-8001}:8000"
+      - "${PORT2:-8001}:8000"
     environment:
       DB_HOST: oryon_db
       DB_USER: user

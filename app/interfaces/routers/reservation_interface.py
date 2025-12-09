@@ -9,7 +9,13 @@ service = ReservationService()
 Userservice = UtilisateurService()
 
 @router.get("/")
-def get_reservations():
+def get_reservations(
+    current_user: model_utilisateur.Utilisateur = Depends(Userservice.get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut consulter la liste de toutes les réservations."
+        )
     return service.list_reservations()
 
 @router.get("/{id}")

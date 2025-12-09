@@ -11,7 +11,12 @@ service = VenteService(vente_dao, article_dao)
 userservice = UtilisateurService()
 
 @router.get("/")
-def get_sales():
+def get_sales(current_user: model_utilisateur.Utilisateur = Depends(userservice.get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Seul un administrateur peut consulter la liste de toutes les réservations."
+        )
     return service.list_sales()
 
 @router.get("/{id}")

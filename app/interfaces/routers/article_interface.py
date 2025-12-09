@@ -59,7 +59,7 @@ def update_article_stock(
     current_user: model_utilisateur.Utilisateur = Depends(userservice.get_current_user)
 ):
 
-    # 🔐 Vérification du rôle admin
+    # Vérification du rôle admin
     if current_user.role != "admin":
         raise HTTPException(
             status_code=403,
