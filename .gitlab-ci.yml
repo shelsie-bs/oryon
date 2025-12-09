@@ -30,7 +30,7 @@ deploy:
     - find . -type d -name "__pycache__" -exec rm -rf {} +
     - find . -type f -name "*.pyc" -delete
     - scp -r ./* $USER2@$HOST:/home/$USER2/oryon
-    - ssh $USER2@$HOST bash -c "true && export PORT=$PORT2 && docker compose -f /home/$USER2/oryon/docker-compose.yml build api"
-    - ssh $USER2@$HOST bash -c "true && export PORT=$PORT2 && docker compose -f /home/$USER2/oryon/docker-compose.yml up --force-recreate -d api"
+    - ssh $USER2@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER2/oryon/docker-compose.yml build api"
+    - ssh $USER2@$HOST bash -c "true && export PORT=$PORT && docker compose -f /home/$USER2/oryon/docker-compose.yml up --force-recreate -d api"
   only:
     - remise_final
