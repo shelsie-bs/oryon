@@ -1,0 +1,48 @@
+@startuml
+title Diagramme de classes du modèle — Oryon
+
+class Utilisateur {
+  +id: int
+  +nom: str
+  +email: str
+  +motDePasse: str
+  +role: str
+  +dateCreation: datetime
+}
+
+class Article {
+  +id: int
+  +titre: str
+  +description: str
+  +prix: float
+  +categorie: str
+  +disponible: bool
+  +vendeur_id: int
+}
+
+class Reservation {
+  +id: int
+  +article_id: int
+  +acheteur_id: int
+  +dateReservation: datetime
+  +status: str
+}
+
+class Vente {
+  +id: int
+  +article_id: int
+  +acheteur_id: int
+  +vendeur_id: int
+  +prixTotal: float
+  +dateVente: datetime
+  +status: str
+}
+
+Utilisateur "1" -- "0..*" Article : vend >
+Utilisateur "1" -- "0..*" Reservation : réserve >
+Utilisateur "1" -- "0..*" Vente : achète >
+Utilisateur "1" -- "0..*" Vente : vend >
+Article "1" -- "0..*" Reservation : fait l’objet de >
+Article "1" -- "0..*" Vente : aboutit à >
+
+@enduml

@@ -21,9 +21,11 @@ class Article {
   --
   titre: String
   description: String
-  catégorie: String
+  categorie: String
   prix: Double
-  id_utilisateur: INT
+  disponible: bool
+  vendeur_id: INT
+  stock: INT
   --
   {method}get()
   {method}set()
@@ -36,10 +38,11 @@ class Vente {
   id: INT
   --
   id_article: INT
-  id_utilisateur: INT
+  id_acheteur: INT
   prixTotal: Double
   Quantite: Int
   date_vente: Date
+  status: str
   --
   {method}get()
   {method}set()
@@ -50,10 +53,10 @@ class Vente {
 class Réservation {
   id: INT
   --
-  id_Article: INT
   id_utilisateur:INT
   date_reservation: Date
   date_limite: Date
+  status: str
   --
   {method}get()
   {method}set()
@@ -66,5 +69,19 @@ Vente o-- Article
 Vente o-- Utilisateur
 Réservation o-- Article
 Réservation o-- Utilisateur
+
+class Reservation_Article{
+  id_Reservation: INT
+  id_Article: INT
+}
+
+Utilisateur "1" o-- "0..*"Article
+Vente "0..*" o-- "1" Utilisateur
+Réservation "1" o-- "0..*" Article
+Réservation "0..*" o-- "1" Utilisateur
+Article "1" --> "0..*" LigneVente
+Vente "1" --> "0..*" LigneVente
+Article "1" --> "0..*" Reservation_Article
+Réservation "1" --> "0..*" Reservation_Article
 
 @enduml

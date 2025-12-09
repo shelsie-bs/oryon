@@ -1,0 +1,100 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: oryon_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: oryon_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: userpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./Scripts_BD/init.sql:/docker-entrypoint-initdb.d/1-init.sql
+      - ./Scripts_BD/insertion.sql:/docker-entrypoint-initdb.d/2-insertion.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "oryon_db", "-uuser", "-puserpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    
+  auth:
+    environment:
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+    container_name: oryon_auth
+    build:
+      context: .
+      dockerfile: Dockerfile.auth
+    ports:
+      - "${PORT:-8002}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: oryon_api
+    volumes:
+      - .:/app
+    ports:
+      - "${PORT:-8001}:8000"
+    environment:
+      DB_HOST: oryon_db
+      DB_USER: user
+      DB_PASSWORD: userpass
+      DB_NAME: oryon_db
+      PYTHONPATH: /app
+      # AUTH
+      
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+      JWT_TOKEN_PREFIX: Bearer
+
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: oryon_tests
+    volumes:
+      - .:/app
+    environment:
+      DB_HOST: db
+      DB_USER: user
+      DB_PASSWORD: userpass
+      DB_NAME: oryon_db
+      PYTHONPATH: /app
+
+      JWT_SECRET: ORYONAPISECRETKEY
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    command: bash -c "
+      echo '🚀 Lancement des tests...';
+      pytest -v src/tests/
+      "
+
+volumes:
+  db_data:

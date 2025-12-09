@@ -1,0 +1,84 @@
+import datetime
+from fastapi import HTTPException
+from jose import jwt, JWTError, ExpiredSignatureError
+from starlette import status
+
+from interface.model_view.model_view_token import TokenView
+from config.env import settings
+from interface.model_view.model_view_token_decoded import TokenViewDecoded
+
+
+def issue_token(id_utilisateur: int, description: str = "") -> TokenView:
+    access = create_access_token(id_utilisateur=id_utilisateur)
+    refresh = create_refresh_token(id_utilisateur=id_utilisateur)
+
+    return TokenView(
+        access_token=access,
+        refresh_token=refresh
+    )
+
+
+
+
+def create_access_token(id_utilisateur: int) -> str:
+    expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
+        minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+    payload = {
+        "sub": str(id_utilisateur),
+        "id_utilisateur": id_utilisateur,
+        "type": "access",
+        "exp": expire
+    }
+    return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
+
+
+def validate_token(token: str) -> TokenViewDecoded:
+    try:
+        decoded = jwt.decode(
+            token,
+            settings.JWT_SECRET,
+            algorithms=[settings.JWT_ALGORITHM]
+        )
+    except ExpiredSignatureError:
+        raise HTTPException(status_code=403, detail="Expired token")
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    return TokenViewDecoded(**decoded)
+
+def create_refresh_token(id_utilisateur: int) -> str:
+    expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
+        days=settings.REFRESH_TOKEN_EXPIRE_DAYS
+    )
+
+    payload = {
+        "sub": str(id_utilisateur),
+        "id_utilisateur": id_utilisateur,
+        "type": "refresh",
+        "exp": expire
+    }
+
+    return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
+
+
+def validate_refresh_token(token: str) -> TokenViewDecoded:
+    try:
+        decoded = jwt.decode(
+            token,
+            settings.JWT_SECRET,
+            algorithms=[settings.JWT_ALGORITHM]
+        )
+
+        if decoded.get("type") != "refresh":
+            raise HTTPException(
+                status_code=401,
+                detail="Token is not a refresh token"
+            )
+
+        return TokenViewDecoded(**decoded)
+
+    except ExpiredSignatureError:
+        raise HTTPException(status_code=403, detail="Expired refresh token")
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid refresh token")
