@@ -39,43 +39,24 @@ def update_user_statut(user_id: int, actif:bool):
 def insert_user(user):
     conn = create_connection()
     cursor = conn.cursor(dictionary=True)
-
-    # --- Supporte str ET SecretStr ---
-    mot_de_passe = (
-        user.motDePasse.get_secret_value()
-        if hasattr(user.motDePasse, "get_secret_value")
-        else user.motDePasse
-    )
-
-    hashed_password = get_password_hash(mot_de_passe)
-
     sql = """
         INSERT INTO Utilisateur (nom, prenom, email, motDePasse, role, actif)
         VALUES (%s, %s, %s, %s, %s, %s)
     """
-    values = (
-        user.nom,
-        user.prenom,
-        user.email,
-        hashed_password,
-        user.role,
-        user.actif,
-    )
-
-    cursor.execute(sql, values)
+    hashed_password = get_password_hash(user.motDePasse.get_secret_value())
+    cursor.execute(sql, (user.nom, user.prenom, user.email, hashed_password, user.role, user.actif))
     conn.commit()
     user_id = cursor.lastrowid
     conn.close()
-
-    return {
-        "id": user_id,
-        "nom": user.nom,
-        "prenom": user.prenom,
-        "email": user.email,
-        "motDePasse": hashed_password,
-        "role": user.role,
-        "actif": user.actif,
-    }
+    return Utilisateur(
+        id=user_id,
+        nom=user.nom,
+        prenom=user.prenom,
+        email=user.email,
+        motDePasse=hashed_password,
+        role=user.role,
+        actif=user.actif
+    )
 
 
 def get_user_by_email(email):
