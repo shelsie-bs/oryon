@@ -14,7 +14,7 @@ def get_reservations(
     if current_user.role != "admin":
         raise HTTPException(
             status_code=403,
-            detail="Seul un administrateur peut consulter la liste de toutes les réservations."
+            detail="Seul un administrateur peut modifier le stock."
         )
     return service.list_reservations()
 
