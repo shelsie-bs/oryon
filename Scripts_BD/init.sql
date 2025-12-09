@@ -98,3 +98,17 @@ CREATE TABLE Reservation_Article (
     FOREIGN KEY (id_Article) REFERENCES Article(id)
         ON DELETE CASCADE
 );
+
+DROP TABLE IF EXISTS Token;
+
+CREATE TABLE Token (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    refresh_token VARCHAR(2) NOT NULL UNIQUE,
+    is_revoked BOOLEAN DEFAULT FALSE,
+    id_utilisateur INT NOT NULL,
+
+    CONSTRAINT fk_utilisateur
+        FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id)
+        ON DELETE CASCADE
+);
+CREATE INDEX idx_user_id ON Token (id_utilisateur);
