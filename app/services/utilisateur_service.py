@@ -1,5 +1,5 @@
 
-from typing import List, Union
+from typing import List, Optional, Union
 
 from fastapi import Cookie, Depends, HTTPException, Request, Response
 from fastapi.security import OAuth2PasswordBearer
@@ -21,11 +21,16 @@ from app.services.auth_service import refresh_access_token, validate_token, veri
 from app.services.models import model_utilisateur
 from app.accesAuxDonnes.dao import utilisateur_dao
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/utilisateurs/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/utilisateurs/login",auto_error=False)
+
+
+def swagger_security_only(header_token: Optional[str] = Depends(oauth2_scheme, use_cache=False)):
+    return header_token
 
 def get_current_token_combined(
     request: Request,
-    token_cookie: Union[str, None] = Cookie(default=None, alias="access_token")
+    token_cookie: Union[str, None] = Cookie(default=None, alias="access_token"),
+    auth  = Depends(swagger_security_only)
 ) -> str:
     if token_cookie:
         return token_cookie
