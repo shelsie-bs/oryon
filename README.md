@@ -21,6 +21,24 @@
 
 ---
 
+# Description du projet – Oryon
+
+Oryon est une plateforme numérique conçue pour faciliter le prêt, le partage et la gestion de matériel scolaire entre étudiants. L’objectif du projet est de créer un outil simple, efficace et sécurisé permettant aux membres du collège de mettre à disposition les objets qu’ils n’utilisent plus et d’emprunter ceux dont ils ont besoin temporairement.
+
+L’application offre plusieurs fonctionnalités essentielles :
+
+- Publication d’articles : un étudiant peut ajouter un item (livre, calculatrice, équipement, etc.) avec description, photo et disponibilité.
+
+- Réservation : les utilisateurs peuvent consulter les items disponibles et en faire la réservation.
+
+- Gestion des prêts : l’application enregistre les échanges, les dates de début et de fin, et assure le suivi des emprunts.
+
+- Authentification sécurisée : accès par compte utilisateur, avec gestion des droits et protection des données.
+
+- Historique et état du matériel : chaque article possède une fiche détaillée pour faciliter la transparence et la confiance entre les étudiants.
+
+Grâce à Oryon, le collège encourage une utilisation plus responsable et collaborative des ressources. Le projet vise à réduire les coûts d’achat de matériel, diminuer le gaspillage et renforcer l’entraide au sein de la communauté étudiante.
+
 # Sprint 1 \- API "Oryon"
 
 ## Description de la problématique
