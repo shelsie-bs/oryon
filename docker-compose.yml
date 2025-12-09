@@ -24,14 +24,14 @@ services:
     environment:
       JWT_SECRET: ORYONAPISECRETKEY
       ALGORITHM: HS256
-      ACCESS_TOKEN_EXPIRE_MINUTES: 1
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
       REFRESH_TOKEN_EXPIRE_DAYS: 7
     container_name: oryon_auth
     build:
       context: .
       dockerfile: Dockerfile.auth
     ports:
-      - "${PORT:-8000}:8000"
+      - "${PORT:-8002}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -58,8 +58,8 @@ services:
       
       JWT_SECRET: ORYONAPISECRETKEY
       ALGORITHM: HS256
-      ACCESS_TOKEN_EXPIRE_MINUTES: 1
-      REFRESH_TOKEN_EXPIRE_DAYS: 2
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
       JWT_TOKEN_PREFIX: Bearer
 
     depends_on:
@@ -83,8 +83,8 @@ services:
 
       JWT_SECRET: ORYONAPISECRETKEY
       ALGORITHM: HS256
-      ACCESS_TOKEN_EXPIRE_MINUTES: 1
-      REFRESH_TOKEN_EXPIRE_DAYS: 1
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
 
     depends_on:
       db:

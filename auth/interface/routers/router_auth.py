@@ -17,15 +17,6 @@ def authenticate(username: str = Form(...)):
 def validate(token: str = Form(...)) -> TokenViewDecoded:
     return validate_token(token)
 
-"""
-@router.post("/token/refresh", status_code=status.HTTP_200_OK)
-def refresh_access_token(refresh_token: str = Form(...)):
-    from services.services_auth import validate_refresh_token
-
-    token_data = validate_refresh_token(refresh_token)
-    new_access_token = create_access_token(token_data.sub)
-    return {"access_token": new_access_token}
-"""
 
 
 @router.post("/token/refresh", status_code=status.HTTP_200_OK)

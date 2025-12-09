@@ -103,7 +103,7 @@ DROP TABLE IF EXISTS Token;
 
 CREATE TABLE Token (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    refresh_token VARCHAR(2) NOT NULL UNIQUE,
+    refresh_token VARCHAR(512) NOT NULL UNIQUE,
     is_revoked BOOLEAN DEFAULT FALSE,
     id_utilisateur INT NOT NULL,
 

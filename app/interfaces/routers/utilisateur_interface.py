@@ -5,6 +5,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from app.interfaces.model_view.model_view_token import TokenView
 from app.interfaces.model_view.model_view_user import UserView
+from app.services import utilisateur_service
 from app.services.auth_service import authenticate_and_issue_token
 from app.services.models import model_utilisateur
 from app.services.models.model_utilisateur import UtilisateurBase, UtilisateurCreate, convert_to_user_view
@@ -62,36 +63,37 @@ def register_user(user: UtilisateurCreate) -> UserView:
 
 @router.post("/refresh", status_code=200, summary="Refresh access token")
 def refresh_token(
-    response: Response, 
+    response: Response,
     refresh_token_cookie: Union[str, None] = Cookie(default=None, alias="refresh_token")
-) -> TokenView: 
+) -> TokenView:
     
     if not refresh_token_cookie:
         raise HTTPException(
-            status_code=401, 
+            status_code=401,
             detail="Refresh token manquant."
         )
     
-    new_access = service.refresh_access_token(refresh_token_cookie)
+    new_access = utilisateur_service.refresh_access_token(refresh_token_cookie)
     
-    response.set_cookie(
-        key="access_token",
-        value=new_access,
-        httponly=True, 
-        samesite="lax", 
-        max_age=3600, 
-    )
     response.delete_cookie(
         key="refresh_token",
         httponly=True,
         samesite="lax",
-        # secure=True, # Décommenter en prod
+        # secure=True, # activer en production
+    )
+    
+    response.set_cookie(
+        key="access_token",
+        value=new_access,
+        httponly=True,
+        samesite="lax",
+        max_age=3600,  
     )
     
     return TokenView(
         access_token=new_access,
-        token_type="bearer", 
-        refresh_token=refresh_token_cookie 
+        token_type="bearer",
+        refresh_token=None  
     )
 
 

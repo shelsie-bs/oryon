@@ -8,9 +8,9 @@ from config.env import settings
 from interface.model_view.model_view_token_decoded import TokenViewDecoded
 
 
-def issue_token(username: str) -> TokenView:
-    access = create_access_token(username=username)
-    refresh = create_refresh_token(username=username)
+def issue_token(id_utilisateur: int, description: str = "") -> TokenView:
+    access = create_access_token(id_utilisateur=id_utilisateur)
+    refresh = create_refresh_token(id_utilisateur=id_utilisateur)
 
     return TokenView(
         access_token=access,
@@ -19,11 +19,17 @@ def issue_token(username: str) -> TokenView:
 
 
 
-def create_access_token(username: str) -> str:
+
+def create_access_token(id_utilisateur: int) -> str:
     expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
-    payload = {"sub": username, "exp": expire}
+    payload = {
+        "sub": str(id_utilisateur),
+        "id_utilisateur": id_utilisateur,
+        "type": "access",
+        "exp": expire
+    }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
 
@@ -35,29 +41,22 @@ def validate_token(token: str) -> TokenViewDecoded:
             algorithms=[settings.JWT_ALGORITHM]
         )
     except ExpiredSignatureError:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Expired token"
-        )
+        raise HTTPException(status_code=403, detail="Expired token")
     except JWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token"
-        )
+        raise HTTPException(status_code=401, detail="Invalid token")
 
-    token_decoded = TokenViewDecoded(**decoded)
+    return TokenViewDecoded(**decoded)
 
-    return token_decoded
-
-def create_refresh_token(username: str) -> str:
+def create_refresh_token(id_utilisateur: int) -> str:
     expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
         days=settings.REFRESH_TOKEN_EXPIRE_DAYS
     )
 
     payload = {
-        "sub": username,
-        "exp": expire,
-        "type": "refresh"
+        "sub": str(id_utilisateur),
+        "id_utilisateur": id_utilisateur,
+        "type": "refresh",
+        "exp": expire
     }
 
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
@@ -73,19 +72,13 @@ def validate_refresh_token(token: str) -> TokenViewDecoded:
 
         if decoded.get("type") != "refresh":
             raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
+                status_code=401,
                 detail="Token is not a refresh token"
             )
 
         return TokenViewDecoded(**decoded)
 
     except ExpiredSignatureError:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Expired refresh token"
-        )
+        raise HTTPException(status_code=403, detail="Expired refresh token")
     except JWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid refresh token"
-        )
+        raise HTTPException(status_code=401, detail="Invalid refresh token")
